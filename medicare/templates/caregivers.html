@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Caregivers · MediCare+{% endblock %}
+{% block content %}
+{% if user.is_patient %}
+<h1>Caregiver access</h1>
+<p class="muted">A caregiver can only look. They can never change your medicines, doses or readings. You choose what they see and can remove access at any time.</p>
+<div class="card">
+  <h2>Give access</h2>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <button class="btn btn-p btn-block">Save access</button>
+  </form>
+</div>
+<h2>Who can see my information</h2>
+<ul class="list">
+{% for l in links %}
+  <li class="card"><div class="dose-row"><div class="grow"><strong>{{ l.caregiver.username }}</strong>
+    <div class="muted">{% if l.share_meds %}Medicines and doses{% endif %}{% if l.share_meds and l.share_bp %} · {% endif %}{% if l.share_bp %}Blood pressure{% endif %}{% if l.share_visits %} Appointments{% endif %}{% if not l.share_meds and not l.share_bp and not l.share_visits %}Nothing shared{% endif %}</div></div>
+    <form method="post" action="{% url 'caregiver_revoke' l.pk %}" data-confirm="Remove access for {{ l.caregiver.username }}?">{% csrf_token %}<button class="btn btn-d">Remove</button></form></div></li>
+{% empty %}<li class="card">Nobody has access yet.</li>{% endfor %}
+</ul>
+{% else %}
+<h1>My patients</h1>
+<p class="muted">You have read-only access to the people below.</p>
+<ul class="list">
+{% for l in links %}
+  <li class="card"><div class="dose-row"><div class="grow"><strong>{{ l.patient.display_name }}</strong></div><a class="btn btn-p" href="{% url 'caregiver_patient' l.patient_id %}">View</a></div></li>
+{% empty %}<li class="card">Nobody has given you access yet. Tell them your username: <strong>{{ user.username }}</strong></li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

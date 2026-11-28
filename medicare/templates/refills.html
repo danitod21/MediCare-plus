@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Refill &amp; stock · MediCare+{% endblock %}
+{% block content %}
+<h1>Refill &amp; stock</h1>
+<p class="muted">Remaining stock is estimated from the doses you mark as Taken.</p>
+<div class="row g-3">
+{% for m in meds %}
+  <div class="col-12 col-md-6"><div class="card h100 refill-target" id="stock-{{ m.pk }}">
+    <div class="dose-row"><h2 class="grow">{{ m.name }}</h2>
+      {% if m.needs_refill %}<span class="badge b-refill"><span aria-hidden="true">⚠️</span> Refill soon</span>{% else %}<span class="badge b-taken"><span aria-hidden="true">✅</span> Stock OK</span>{% endif %}</div>
+    <p class="stat"><strong>{{ m.remaining }}</strong> left{% if m.days_left is not None %} · about {{ m.days_left }} day{{ m.days_left|pluralize }}{% endif %}</p>
+    <p class="muted">Warning at {{ m.refill_threshold }} {{ m.get_threshold_type_display }}</p>
+    <form method="post" action="{% url 'refill_add' m.pk %}" class="inline-form">{% csrf_token %}
+      <label for="qty{{ m.pk }}">I refilled. Add quantity:</label>
+      <div class="row-gap"><input id="qty{{ m.pk }}" name="qty" type="number" min="1" max="100000" required class="form-control"><button class="btn btn-p">Add</button></div>
+    </form>
+  </div></div>
+{% empty %}<div class="col-12"><div class="card"><p>No medicines yet.</p><a class="btn btn-p" href="{% url 'med_add' %}">Add a medicine</a></div></div>{% endfor %}
+</div>
+{% endblock %}

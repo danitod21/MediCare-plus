@@ -1,0 +1,6 @@
+<form method="post" action="{% url 'dose_respond' %}" class="actions">{% csrf_token %}
+    {% if d.log %}<input type="hidden" name="log" value="{{ d.log.pk }}">{% else %}<input type="hidden" name="schedule" value="{{ d.sched.pk }}">{% endif %}
+    {% if d.state == "taken" %}<button name="action" value="skipped" class="btn btn-o">Skipped instead</button>
+    {% elif d.state == "skipped" %}<button name="action" value="taken" class="btn btn-o">Taken instead</button>
+    {% else %}<button name="action" value="taken" class="btn btn-p">✓ Mark taken</button><button name="action" value="skipped" class="btn btn-o">Skip dose</button>{% endif %}
+  </form>

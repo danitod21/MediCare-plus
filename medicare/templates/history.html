@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dose history · MediCare+{% endblock %}
+{% block content %}
+<h1>Dose history</h1>
+<p class="muted">Last 30 days{% if rate is not None %} · {{ rate }}% of doses taken{% endif %}</p>
+<div class="pills" role="group" aria-label="Filter">
+  <a href="{% url 'history' %}"{% if not status %} aria-current="true"{% endif %}>All</a>
+  <a href="?status=taken"{% if status == 'taken' %} aria-current="true"{% endif %}>✅ Taken {{ counts.taken }}</a>
+  <a href="?status=skipped"{% if status == 'skipped' %} aria-current="true"{% endif %}>⏭️ Skipped {{ counts.skipped }}</a>
+  <a href="?status=unconfirmed"{% if status == 'unconfirmed' %} aria-current="true"{% endif %}>❓ Unconfirmed {{ counts.unconfirmed }}</a>
+</div>
+<ul class="list">
+{% for l in logs %}
+  <li class="card dose"><div class="dose-row">
+    <div class="grow"><strong>{{ l.medication.name }}</strong><div class="muted">{{ l.due_at|date:"D j M, g:i A" }}</div></div>
+    <span class="badge b-{{ l.badge.2 }}"><span aria-hidden="true">{{ l.badge.0 }}</span> {{ l.badge.1 }}</span></div>
+    {% if l.status != "taken" %}
+    <form method="post" action="{% url 'dose_respond' %}" class="actions">{% csrf_token %}<input type="hidden" name="log" value="{{ l.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button name="action" value="taken" class="btn btn-o">Mark as taken</button></form>{% endif %}
+  </li>
+{% empty %}<li class="card">Nothing to show yet.</li>{% endfor %}
+</ul>
+{% endblock %}

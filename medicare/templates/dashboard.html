@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Today · MediCare+{% endblock %}
+{% block content %}
+<header class="sunrise">
+  <h1>{{ greeting }}, {{ user.display_name }}</h1>
+  <time class="calendar-tab" datetime="{{ today|date:'Y-m-d' }}" aria-label="{{ today|date:'l, j F Y' }}">
+    {{ today|date:"D" }}<b>{{ today|date:"j" }}</b>{{ today|date:"M" }}
+  </time>
+</header>
+<div class="planner-layout">
+  <section class="paper next-card">
+    <h2>Next dose</h2>
+    {% if next_dose %}{% with d=next_dose %}
+    <div class="medicine-title">
+      <span class="pill-mark" aria-hidden="true"></span>
+      <div><strong class="dose-clock">{{ d.due|time:"g:i A" }}</strong><h3>{{ d.med.name }}</h3></div>
+    </div>
+    <p>{{ d.med.dosage }}{% if d.med.units_per_dose > 1 %} · {{ d.med.units_per_dose }} per dose{% endif %}</p>
+    {% if d.med.instructions %}<p>{{ d.med.instructions }}</p>{% endif %}
+    {% include "_dose_actions.html" %}
+    {% endwith %}{% elif items %}
+    <p>No upcoming doses today. Select a dose in your schedule to review its status.</p>
+    {% else %}<p>No doses scheduled today.</p><a class="btn btn-p" href="{% url 'reminders' %}">Manage reminders</a>{% endif %}
+  </section>
+  <section class="paper notebook">
+    <h2>Today’s schedule</h2>
+    {% for d in items %}
+    <details class="entry">
+      <summary>
+        <span>{{ d.due|time:"g:i A" }}</span><b>{{ d.med.name }}</b>
+        <small class="badge b-{{ d.badge.2 }}">{{ d.badge.1 }}</small>
+      </summary>
+      <div class="entry-body"><p>{{ d.med.dosage }}{% if d.med.units_per_dose > 1 %} · {{ d.med.units_per_dose }} per dose{% endif %}</p>
+        {% if d.med.instructions %}<p>{{ d.med.instructions }}</p>{% endif %}
+        {% include "_dose_actions.html" %}
+      </div>
+    </details>
+    {% empty %}<p>Your schedule will appear here when you add a reminder.</p>{% endfor %}
+    {% if summary %}<p class="planner-summary">{{ summary }}</p>{% endif %}
+  </section>
+</div>
+{% for m in alerts %}
+<section class="stock-strip"><div><strong>{{ m.name }}</strong> <span>{{ m.remaining }} left</span></div>
+  <a class="btn btn-p" href="{% url 'refills' %}#stock-{{ m.pk }}">Record refill</a>
+</section>
+{% endfor %}
+{% if next_visit %}<section class="paper"><h2>Next appointment</h2><p>{{ next_visit.starts_at|date:"D, j M · g:i A" }} · {{ next_visit.clinic }}</p><a class="btn btn-o" href="{% url 'visit' next_visit.pk %}">View visit</a></section>{% endif %}
+<nav class="planner-links" aria-label="Dashboard shortcuts">
+  <a class="btn btn-o" href="{% url 'appointments' %}">Appointments</a>
+  <a class="btn btn-o" href="{% url 'med_add' %}">＋ Add a medicine</a>
+  <a class="btn btn-o" href="{% url 'history' %}">Dose history</a>
+  <a class="btn btn-o" href="{% url 'bp' %}">Log blood pressure</a>
+</nav>
+{% endblock %}

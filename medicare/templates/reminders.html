@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Reminders · MediCare+{% endblock %}
+{% block content %}
+<h1>Reminders</h1>
+<div class="card">
+  <h2>Phone notifications</h2>
+  {% if push_ready %}
+  <p>{% if push_enabled %}Notifications are on for at least one device. You can turn them on for this device too.{% else %}Get a reminder on this device when a dose is due.{% endif %}</p>
+  <div class="actions">
+    <button type="button" id="push-btn" class="btn btn-p" data-key="{{ VAPID_PUBLIC_KEY }}" data-url="{% url 'push_subscribe' %}" data-csrf="{{ csrf_token }}">Turn on notifications</button>
+    {% if push_enabled %}<form method="post" action="{% url 'push_test' %}">{% csrf_token %}<button class="btn btn-o">Send a test</button></form>{% endif %}
+  </div>
+  <p id="push-status" class="muted" aria-live="polite"></p>
+  {% else %}<p class="muted">Notifications are not set up on this server yet. Your doses still appear on the Home page.</p>{% endif %}
+</div>
+
+<h2>Reminder times</h2>
+{% for m in meds %}
+<div class="card">
+  <h3>{{ m.name }}</h3>
+  <ul class="plain">
+  {% for s in m.schedules.all %}
+    <li class="dose-row"><div class="grow"><strong>{{ s.time|time:"g:i A" }}</strong> <span class="muted">{{ s.days_label }}</span></div>
+      <form method="post" action="{% url 'schedule_delete' s.pk %}" data-confirm="Remove this reminder?">{% csrf_token %}<button class="btn btn-o">Remove</button></form></li>
+  {% empty %}<li class="muted">No times yet.</li>{% endfor %}
+  </ul>
+</div>
+{% empty %}
+<div class="card"><p>Add a medicine first, then set its reminder times here.</p><a class="btn btn-p" href="{% url 'med_add' %}">Add a medicine</a></div>
+{% endfor %}
+
+{% if meds %}
+<div class="card">
+  <h2>Add a reminder time</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="which" value="schedule">
+    {% include "_form.html" with form=sform %}
+    <button class="btn btn-p btn-block">Add reminder</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Missed doses</h2>
+  <p class="muted">If you do not answer a reminder in time, the dose is shown as Unconfirmed.</p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="which" value="settings">
+    {% include "_form.html" with form=gform %}
+    <button class="btn btn-o">Save</button>
+  </form>
+</div>
+{% endblock %}
