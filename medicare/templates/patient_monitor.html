@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Patient monitor · MediCare+{% endblock %}
+{% block content %}
+<header class="monitor-heading"><p>{{ now|date:"l, j F Y" }}</p><h1>Patient monitor</h1>
+<p>Today’s dose schedule, refill alerts and latest recorded blood pressure.</p></header>
+<form class="card" method="get" role="search">
+  <label for="patient-search">Search patients by name or username</label>
+  <div class="row-gap"><input id="patient-search" class="form-control" type="search" name="q" value="{{ query }}"><button class="btn btn-p">Search</button></div>
+  {% if query %}<a class="monitor-link" href="{% url 'patient_monitor' %}">Clear search</a>{% endif %}
+</form>
+<div class="head"><h2>{{ page.paginator.count }} patient{{ page.paginator.count|pluralize }}</h2><span class="muted">As of {{ now|time:"g:i A" }}</span></div>
+{% for row in rows %}
+<article class="card monitor-row">
+  <h3>{{ row.patient.get_full_name|default:row.patient.username }}</h3>
+  <p class="muted">@{{ row.patient.username }}</p>
+  <div class="monitor-stats">
+    <div><strong>Unconfirmed doses</strong><p>{{ row.unconfirmed }} today</p></div>
+    <div><strong>Refills due</strong><p>{{ row.refills|length }} medicine{{ row.refills|length|pluralize }}</p></div>
+    <div><strong>Latest blood pressure</strong><p>{% if row.bp %}{{ row.bp.systolic }}/{{ row.bp.diastolic }} mmHg<br>{{ row.bp.measured_at|date:"j M Y, g:i A" }}{% else %}No reading recorded{% endif %}</p></div>
+  </div>
+  <a class="btn btn-o" href="{% url 'visit_report' row.patient.pk %}">Download visit report (PDF)</a>
+  <details><summary>View patient details</summary>
+    <h3>Today’s schedule</h3>
+    <ul class="plain">{% for d in row.doses %}<li class="monitor-slot"><time>{{ d.due|time:"g:i A" }}</time><b>{{ d.med.name }}</b><span class="badge b-{{ d.badge.2 }}">{{ d.badge.1 }}</span></li>{% empty %}<li>No doses scheduled today.</li>{% endfor %}</ul>
+    <h3>Refill alerts</h3>
+    <ul>{% for med in row.refills %}<li>{{ med.name }} · {{ med.remaining }} units remaining</li>{% empty %}<li>No refill alerts.</li>{% endfor %}</ul>
+  </details>
+</article>
+{% empty %}<p class="card">{% if query %}No patients match your search.{% else %}No patient accounts yet.{% endif %}</p>{% endfor %}
+{% if page.has_other_pages %}<nav class="planner-links" aria-label="Patient result pages">
+{% if page.has_previous %}<a class="btn btn-o" href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a class="btn btn-o" href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endblock %}

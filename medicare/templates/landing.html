@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign in · MediCare+{% endblock %}
+{% block content %}
+<div class="welcome-layout">
+<section class="welcome-panel">
+  {% include "_landscape.html" %}
+  <div class="banner-copy"><h1>Your daily<br>medicine routine.</h1>
+  <p>See what’s due, record your doses and keep track of refills in one place.</p></div>
+</section>
+<div class="card sign-in">
+  <h2>Sign in</h2>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-p btn-block">Sign in</button>
+  </form>
+  <p class="mt muted">New here?</p>
+  <a class="btn btn-o btn-block" href="{% url 'register' %}">Create an account</a>
+</div></div>
+{% endblock %}

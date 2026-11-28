@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Appointment details · MediCare+{% endblock %}
+{% block content %}<h1>{% if visit %}Edit visit{% else %}Add appointment{% endif %}</h1>
+<p>Record a visit arranged with your clinic. Times use {% now "T" %}.</p>
+<div class="paper"><form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-p">Save appointment</button></form></div>
+{% if visit and not visit.cancelled %}<form method="post" class="planner-links" action="{% url 'visit_cancel' visit.pk %}" data-confirm="Mark this appointment as cancelled?">{% csrf_token %}<button class="btn btn-o">Mark cancelled</button></form>{% endif %}
+{% endblock %}
