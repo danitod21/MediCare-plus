@@ -14,12 +14,12 @@ if not exist ".venv\Scripts\python.exe" (
     if errorlevel 1 goto pythonerror
 )
 echo Installing project requirements...
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
+".venv\Scripts\python.exe" -m pip install --no-cache-dir -r requirements.txt
 if errorlevel 1 goto failed
 
 :clipboard
 echo.
-echo Open Neon, choose the correct production branch, and click Connect.
+echo Open Neon, choose the intended database branch (test or production), and click Connect.
 echo Copy the full connection string. Return here and press any key.
 pause >nul
 powershell.exe -NoProfile -STA -Command "$ErrorActionPreference='Stop'; try { $raw=([string](Get-Clipboard -Raw)).Trim(); $uri=[uri]$raw; if ($uri.Scheme -notin 'postgres','postgresql' -or $uri.Host -notlike '*.neon.tech' -or $uri.UserInfo -notmatch '^[^:]+:.+$' -or $uri.UserInfo.Contains('*') -or $uri.AbsolutePath.Length -lt 2) { exit 3 } } catch { exit 3 }; Write-Host ('Applying Django migrations to ' + $uri.Host + $uri.AbsolutePath); $env:DATABASE_URL=$raw; & '.\.venv\Scripts\python.exe' manage.py migrate --noinput; exit $LASTEXITCODE"
@@ -28,7 +28,7 @@ if errorlevel 3 goto invalid
 if errorlevel 1 goto failed
 echo.
 echo Database setup completed. If credentials changed, update DATABASE_URL
-echo in Vercel Production and redeploy. Then register a test account.
+echo in the matching Vercel environment and redeploy. Then test the site.
 pause
 exit /b 0
 

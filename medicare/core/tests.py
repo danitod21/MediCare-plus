@@ -208,7 +208,7 @@ class Pages(Base):
 
     def test_push_subscribe_and_genvapid(self):
         self.client.force_login(self.pat)
-        ok = self.client.post(reverse("push_subscribe"), '{"endpoint":"https://push.example/x","keys":{"p256dh":"a","auth":"b"}}',
+        ok = self.client.post(reverse("push_subscribe"), '{"endpoint":"https://fcm.googleapis.com/fcm/send/test","keys":{"p256dh":"a","auth":"b"}}',
                               content_type="application/json")
         self.assertEqual(ok.status_code, 200)
         bad = self.client.post(reverse("push_subscribe"), '{"endpoint":"http://x"}', content_type="application/json")

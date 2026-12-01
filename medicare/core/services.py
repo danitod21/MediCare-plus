@@ -1,5 +1,4 @@
 """Dose scheduling, Unconfirmed handling and push sending. All functions take `now` so they are testable."""
-import json
 from datetime import datetime, time, timedelta
 
 from django.conf import settings
@@ -72,7 +71,7 @@ def sync(users=None, now=None):
     for log in pend:
         if log.due_at + timedelta(minutes=log.medication.user.grace_minutes) <= now:
             log.status = "unconfirmed"
-            log.save(update_fields=["status"])
+            DoseLog.objects.filter(pk=log.pk, status="pending").update(status="unconfirmed")
 
 
 def push_ready():
@@ -83,24 +82,9 @@ def send_push(user, title, body, url="/dashboard/"):
     """Send a Web Push to every device of `user`. Returns the number delivered."""
     if not push_ready():
         return 0
-    try:
-        from pywebpush import WebPushException, webpush
-    except ImportError:
-        return 0
-    sent = 0
-    for sub in user.push_subs.all():
-        try:
-            webpush(
-                subscription_info={"endpoint": sub.endpoint, "keys": {"p256dh": sub.p256dh, "auth": sub.auth}},
-                data=json.dumps({"title": title, "body": body, "url": url}),
-                vapid_private_key=settings.VAPID_PRIVATE_KEY,
-                vapid_claims={"sub": f"mailto:{settings.VAPID_CLAIM_EMAIL}"},
-            )
-            sent += 1
-        except WebPushException as exc:
-            if exc.response is not None and exc.response.status_code in (404, 410):
-                sub.delete()  # device unsubscribed
-    return sent
+    from .notifications import deliver
+    return sum(deliver(sub, "MediCare+", "Open MediCare+ to review your notification.", url)
+               for sub in user.push_subs.all())
 
 
 def refill_candidates():

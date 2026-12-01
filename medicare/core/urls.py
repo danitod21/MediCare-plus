@@ -2,10 +2,20 @@ from django.contrib.auth.views import LogoutView
 from django.urls import path
 
 from . import views as v
-from . import visits
+from . import visits, online
 from .monitor import patient_monitor
 
 urlpatterns = [
+    path("api/cron/tick/", online.cron_tick, name="cron_tick"),
+    path("notifications/", online.inbox, name="notifications"),
+    path("notifications/read/", online.read_notices, name="notifications_read"),
+    path("appointments/<int:pk>/chat/", online.conversation, name="visit_chat"),
+    path("appointments/<int:pk>/calendar.ics", online.calendar_download, name="visit_calendar"),
+    path("doctor/schedule/", online.doctor_schedule, name="doctor_schedule"),
+    path("adherence/", online.adherence, name="adherence"),
+    path("admin-analytics/", online.analytics, name="analytics"),
+    path("activity/", online.activity, name="activity"),
+    path("push/unsubscribe/", v.push_unsubscribe, name="push_unsubscribe"),
     path("appointments/", visits.planner, name="appointments"),
     path("appointments/add/", visits.edit_visit, name="visit_add"),
     path("appointments/<int:pk>/", visits.planner, name="visit"),

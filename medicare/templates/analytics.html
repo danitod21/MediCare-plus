@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% load i18n mc_i18n %}{% block title %}Admin analytics · MediCare+{% endblock %}
+{% block content %}<h1>{% translate "Admin analytics" %}</h1><p>{% translate "Aggregate system counts, for superusers only." %}</p><div class="mc-metrics">{% for name,n in stats %}<article class="card"><h2>{{ name|ui }}</h2><strong class="big">{{ n }}</strong></article>{% endfor %}</div><a class="btn btn-o" href="{% url 'admin:index' %}">{% translate "Django administration" %}</a><h2>{% translate "Recent activity" %}</h2>{% include '_activity_list.html' %}{% endblock %}

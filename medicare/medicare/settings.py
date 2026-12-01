@@ -39,9 +39,11 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.middleware.PrivatePages",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -61,7 +63,7 @@ TEMPLATES = [{
 
 # SQLite for quick local runs; set DATABASE_URL to PostgreSQL for real use.
 DATABASES = {"default": dj_database_url.config(
-    default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600)}
+    default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=0 if env("VERCEL") else 600)}
 
 AUTH_USER_MODEL = "core.User"
 AUTH_PASSWORD_VALIDATORS = [
@@ -75,7 +77,9 @@ LOGOUT_REDIRECT_URL = "landing"
 
 LANGUAGE_CODE = "en"
 TIME_ZONE = env("DJANGO_TIME_ZONE", "Asia/Kuala_Lumpur")
-USE_I18N = False
+USE_I18N = True
+LANGUAGES = [("en", "English"), ("ms", "Bahasa Melayu")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_TZ = True
 
 STATIC_URL = "static/"
@@ -103,3 +107,5 @@ SESSION_COOKIE_HTTPONLY = True
 VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", "")
 VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", "")
 VAPID_CLAIM_EMAIL = env("VAPID_CLAIM_EMAIL", "admin@example.com")
+
+CRON_SECRET = env("CRON_SECRET", "")

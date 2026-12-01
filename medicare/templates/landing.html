@@ -1,20 +1,6 @@
-{% extends "base.html" %}
-{% block title %}Sign in · MediCare+{% endblock %}
+{% extends "base.html" %}{% load i18n mc_i18n %}{% block title %}MediCare+ · Your day. In good hands.{% endblock %}
 {% block content %}
-<div class="welcome-layout">
-<section class="welcome-panel">
-  {% include "_landscape.html" %}
-  <div class="banner-copy"><h1>Your daily<br>medicine routine.</h1>
-  <p>See what’s due, record your doses and keep track of refills in one place.</p></div>
-</section>
-<div class="card sign-in">
-  <h2>Sign in</h2>
-  <form method="post">{% csrf_token %}
-    {% include "_form.html" %}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn btn-p btn-block">Sign in</button>
-  </form>
-  <p class="mt muted">New here?</p>
-  <a class="btn btn-o btn-block" href="{% url 'register' %}">Create an account</a>
-</div></div>
+<section class="mc-hero"><div class="hero-copy"><p class="eyebrow">{% translate "Medication management, made human." %}</p><h1>{% translate "Your day." %}<br>{% translate "In good hands." %}</h1><p>{% translate "See what's due, record your doses and keep track of refills and appointments in one calm place." %}</p><div class="actions"><a class="btn btn-p mc-glass-btn" href="{% url 'register' %}">{% translate "Create an account" %}</a><a class="btn btn-o mc-glass-btn" href="#sign-in">{% translate "Sign in" %}</a></div><p class="muted">{% translate "An organizing aid, not medical advice." %}</p></div><div class="medical-art" aria-hidden="true"><div class="halo"></div><div class="orb float"></div><div class="capsule float"></div><div class="blister float">{% for i in '123456' %}<i></i>{% endfor %}</div><div class="molecule float"><i></i><i></i><i></i><i></i></div><div class="glass-preview"><span>MediCare+</span><h2>{% translate "Your day" %}</h2><p>{% translate "Medicine schedule" %}</p><div class="art-line"></div><p>{% translate "Upcoming visit" %}</p><div class="art-line"></div></div><div class="amber-capsule float"></div><div class="glass-note">{% translate "Refill awareness" %}</div></div></section>
+<section class="mc-features" id="features"><article class="card"><span class="feature-icon">◷</span><h2>{% translate "Daily reminders" %}</h2><p>{% translate "Keep track of your scheduled medicines and recorded outcomes." %}</p></article><article class="card"><span class="feature-icon blue">＋</span><h2>{% translate "Refill awareness" %}</h2><p>{% translate "Review your estimated supply and upcoming refills." %}</p></article><article class="card"><span class="feature-icon violet">♡</span><h2>{% translate "Care together" %}</h2><p>{% translate "Share selected information with a caregiver or coordinate a visit with your doctor." %}</p></article></section>
+<section class="card sign-in mc-auth" id="sign-in"><h2>{% translate "Welcome back" %}</h2><p>{% translate "Sign in to view your medicines and reminders." %}</p><form method="post">{% csrf_token %}{% include '_form.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-p btn-block">{% translate "Sign in" %}</button></form><p class="mt muted">{% translate "New here?" %}</p><a class="btn btn-o btn-block" href="{% url 'register' %}">{% translate "Create an account" %}</a></section>
 {% endblock %}

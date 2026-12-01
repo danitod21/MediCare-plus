@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n mc_i18n %}{% block title %}Notifications · MediCare+{% endblock %}
+{% block content %}<h1>{% translate "Notifications" %}</h1><p class="muted">{% translate "Review your reminders and appointment updates. Delivery may be delayed; your schedule remains the source of truth." %}</p>
+<section class="card"><h2>{% translate "Device notifications" %}</h2>{% include "_push_controls.html" %}</section>
+<form method="post" action="{% url 'notifications_read' %}">{% csrf_token %}<button class="btn btn-o">{% translate "Mark all as read" %}</button></form>
+<div class="mt">{% for n in notices %}<article class="card notice-item"><div class="head"><h2>{{ n.title|ui }}</h2>{% if not n.read_at %}<span class="badge b-due">{% translate "New" %}</span>{% endif %}</div><p>{{ n.body|ui }}</p><p class="muted">{{ n.created_at|date:'j M Y · g:i A' }}</p><a class="btn btn-o" href="{{ n.path }}">{% translate "Open details" %}</a></article>{% empty %}<p>{% translate "No notifications yet." %}</p>{% endfor %}</div>{% endblock %}
