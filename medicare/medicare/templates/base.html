@@ -1,0 +1,91 @@
+{% load i18n mc_i18n %}{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#006c65">
+<script src="{% static 'js/theme.js' %}"></script>
+<title>{% block title %}MediCare+{% endblock %}</title>
+<link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+<link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+<link rel="apple-touch-icon" href="{% static 'img/app-icon-192.png' %}">
+<link rel="stylesheet" href="{% static 'css/bundle.min.css' %}">
+<style id="mc-public-header-layout-v2">
+/* Public header: isolate sizing from the legacy full-width .top rules. */
+#mc-public-header.top {
+  box-sizing: border-box; display: flex; flex-flow: row nowrap;
+  align-items: center; justify-content: center;
+  width: calc(100% - 28px); max-width: 1200px;
+  margin: 12px auto; padding: 8px 16px;
+  min-height: 60px; height: auto; border-radius: 32px;
+}
+#mc-public-header.top.compact { max-width: 390px; border-radius: 100px; }
+#mc-public-header .brand {
+  display: inline-flex; flex: 0 0 auto; flex-wrap: nowrap;
+  align-items: center; gap: 8px; width: max-content;
+  min-width: max-content; max-width: none; min-height: 48px;
+  white-space: nowrap; overflow-wrap: normal; word-break: normal;
+}
+#mc-public-header .brand img { flex: 0 0 32px; width: 32px; height: 32px; }
+#mc-public-header .brand span { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 450px) {
+  #mc-public-header.top { padding-inline: 12px; }
+  #mc-public-header.top.compact { max-width: 310px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">{% translate "Skip to content" %}</a>
+{% with page=request.resolver_match.url_name %}
+{% if user.is_authenticated %}
+<div class="mobile-brand"><img src="{% static 'img/logo.svg' %}" width="32" height="32" alt="">MediCare+</div>
+<nav class="bar" aria-label="Main">
+  {% if user.role == 'doctor' or page == 'patient_monitor' %}
+  <a class="brand" href="{% if user.role == 'doctor' %}{% url 'doctor_schedule' %}{% else %}{% url 'patient_monitor' %}{% endif %}"><img src="{% static 'img/logo.svg' %}" width="32" height="32" alt="">MediCare+</a>
+  {% if perms.core.monitor_patients %}<a href="{% url 'patient_monitor' %}"{% if page == 'patient_monitor' %} aria-current="page"{% endif %}>{% translate "Patient monitor" %}</a>{% endif %}
+  {% if user.role == 'doctor' %}<a href="{% url 'doctor_schedule' %}"{% if page == 'doctor_schedule' %} aria-current="page"{% endif %}>{% translate "Schedule" %}</a>{% endif %}
+  {% elif user.is_patient %}
+  <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'img/logo.svg' %}" width="32" height="32" alt="">MediCare+</a>
+  <a href="{% url 'dashboard' %}"{% if page == 'dashboard' %} aria-current="page"{% endif %}><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>{% translate "Today" %}</a>
+  <a href="{% url 'med_list' %}"{% if page == 'med_list' or page == 'med_add' or page == 'med_edit' %} aria-current="page"{% endif %}><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M7 12h10"/></g></svg>{% translate "Meds" %}</a>
+  <a href="{% url 'reminders' %}"{% if page == 'reminders' %} aria-current="page"{% endif %}><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>{% translate "Alerts" %}</a>
+  <a href="{% url 'refills' %}"{% if page == 'refills' %} aria-current="page"{% endif %}><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M3 3h18v4H3zM9 12h6"/></svg>{% translate "Refill" %}</a>
+  {% else %}
+  <a class="brand" href="{% url 'caregivers' %}"><img src="{% static 'img/logo.svg' %}" width="32" height="32" alt="">MediCare+</a>
+  <a href="{% url 'caregivers' %}" aria-current="page"><span aria-hidden="true">👥</span>{% translate "Patients" %}</a>
+  {% endif %}
+  <details class="more">
+    <summary><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="4" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="20" cy="12" r="1"/></svg>{% translate "More" %}</summary>
+    <div class="sheet">
+      <a href="{% url 'notifications' %}">{% translate "Notifications" %}{% if unread_count %} ({{ unread_count }}){% endif %}</a>
+      <a href="{% url 'activity' %}">{% translate "Activity history" %}</a>
+      {% if user.is_superuser %}<a href="{% url 'analytics' %}">{% translate "Admin analytics" %}</a><a href="{% url 'admin:index' %}">{% translate "Administration" %}</a>{% endif %}
+      {% if perms.core.monitor_patients %}<a href="{% url 'patient_monitor' %}">{% translate "Patient monitor" %}</a>{% endif %}
+      {% if user.is_patient %}
+      <a href="{% url 'appointments' %}">{% translate "Appointments" %}</a>
+      <a href="{% url 'history' %}">{% translate "📋 Dose history" %}</a><a href="{% url 'adherence' %}">{% translate "Dose charts" %}</a>
+      <a href="{% url 'bp' %}">{% translate "❤️ Blood pressure log" %}</a>
+      <a href="{% url 'bmi' %}">{% translate "⚖️ BMI calculator" %}</a>
+      <a href="{% url 'caregivers' %}">{% translate "👥 Caregiver access" %}</a>
+      {% endif %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% translate "🚪 Log out (" %}{{ user.username }})</button></form>
+    </div>
+  </details>
+</nav>
+{% else %}
+<header class="top" id="mc-public-header"><a class="brand" href="{% url 'landing' %}"><img src="{% static 'img/logo.svg' %}" width="32" height="32" alt=""><span>MediCare+</span></a></header>
+{% endif %}
+{% endwith %}
+<div class="mc-utility container" aria-label="Appearance and language">
+{% if user.is_authenticated %}<a class="btn btn-o" href="{% url 'notifications' %}">{% translate "🔔 Notifications" %}{% if unread_count %} · {{ unread_count }}{% endif %}</a>{% endif %}
+<label for="theme-select">{% translate "Appearance" %}</label><select id="theme-select" aria-label="Appearance"><option value="system">{% translate "System" %}</option><option value="light">{% translate "Light" %}</option><option value="dark">{% translate "Dark" %}</option></select>
+<button class="btn btn-o" id="motion-toggle" type="button" aria-pressed="false">{% translate "Pause animations" %}</button>
+{% include '_language.html' %}</div>
+<main id="main" class="container {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'landing' or request.resolver_match.url_name == 'appointments' or request.resolver_match.url_name == 'visit' or request.resolver_match.url_name == 'patient_monitor' %}wide{% endif %}">
+  {% if messages %}<div role="status">{% for m in messages %}<div class="alert {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container foot">{% translate "MediCare+ is an organising aid, not medical advice. Always follow your doctor's or pharmacist's instructions." %}</footer>
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>
