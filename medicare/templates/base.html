@@ -10,7 +10,36 @@
 <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
 <link rel="apple-touch-icon" href="{% static 'img/app-icon-192.png' %}">
 <link rel="stylesheet" href="{% static 'css/bundle.min.css' %}">
-</head>
+  <style id="mc-public-header-layout-v2">
+header.top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 20px !important;
+    min-height: 60px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+
+header.top a.brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    gap: 10px !important;
+    padding: 0 !important;
+}
+
+header.top a.brand img {
+    flex-shrink: 0 !important;
+}
+</style>
+  </head>
 <body>
 <a class="skip" href="#main">{% translate "Skip to content" %}</a>
 {% with page=request.resolver_match.url_name %}
