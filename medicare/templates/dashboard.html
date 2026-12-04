@@ -1,16 +1,15 @@
 {% extends "base.html" %}{% load i18n mc_i18n %}
 {% block title %}Today · MediCare+{% endblock %}
 {% block content %}
-<header class="sunrise">
-  <h1>{{ greeting|ui }}, {{ user.display_name }}</h1>
+<header class="sunrise mc-dash-welcome">
+  <div><p class="eyebrow">{% translate "Patient workspace" %}</p><h1>{{ greeting|ui }}, {{ user.display_name }}</h1><p class="muted">{% translate "Your care, at a glance." %}</p></div>
   <time class="calendar-tab" datetime="{{ today|date:'Y-m-d' }}" aria-label="{{ today|date:'l, j F Y' }}">
     {{ today|date:"D" }}<b>{{ today|date:"j" }}</b>{{ today|date:"M" }}
   </time>
 </header>
-<div class="mc-metrics"><article class="card"><strong class="big">{{ taken_n }}</strong><p>{% translate "Confirmed taken" %}</p></article><article class="card"><strong class="big">{{ unconfirmed_n }}</strong><p>{% translate "Unconfirmed" %}</p></article><article class="card"><strong class="big">{{ alerts|length }}</strong><p>{% translate "Refill alerts" %}</p></article></div>
-<section class="paper next-appointment"><h2>{% translate "Upcoming appointment" %}</h2>{% if next_visit %}<div class="visit-line"><time class="calendar-tab">{{ next_visit.starts_at|date:'D' }}<b>{{ next_visit.starts_at|date:'j' }}</b>{{ next_visit.starts_at|date:'M' }}</time><div><h3>{{ next_visit.clinic }}</h3><p>{{ next_visit.starts_at|date:'g:i A' }} · {{ next_visit.doctor }}</p></div></div><div class="actions"><a class="btn btn-p" href="{% url 'visit' next_visit.pk %}">{% translate "View visit" %}</a>{% if next_visit.assigned_doctor_id %}<a class="btn btn-o" href="{% url 'visit_chat' next_visit.pk %}">{% translate "Message doctor" %}</a>{% endif %}</div>{% else %}<p>{% translate "No upcoming appointment recorded." %}</p><a class="btn btn-o" href="{% url 'visit_add' %}">{% translate "Add appointment" %}</a>{% endif %}</section>
-<div class="planner-layout">
-  <section class="paper next-card">
+<aside class="v5-safety">{% translate "MediCare+ is a record-keeping aid. Always follow your doctor's instructions." %}</aside>
+<div class="mc-bento">
+<section class="paper next-card">
     <h2>{% translate "Next dose" %}</h2>
     {% if next_dose %}{% with d=next_dose %}
     <div class="medicine-title">
@@ -40,17 +39,21 @@
     {% empty %}<p>{% translate "Your schedule will appear here when you add a reminder." %}</p>{% endfor %}
     {% if summary %}<p class="planner-summary">{{ summary }}</p>{% endif %}
   </section>
-</div>
+<section class="paper mc-bento-overview"><h2>{% translate "Daily overview" %}</h2><div class="mc-taken-row"><div class="mc-dose-ring" style="--mc-progress:{% if items %}{% widthratio taken_n items|length 100 %}{% else %}0{% endif %}%" aria-hidden="true"><strong>{{ taken_n }}/{{ items|length }}</strong></div><div><strong>{{ taken_n }} {% translate "Confirmed taken" %}</strong><p class="muted">{{ unconfirmed_n }} {% translate "Unconfirmed" %}</p></div></div><p class="muted">{% if summary %}{{ summary }}{% else %}{% translate "No doses scheduled today." %}{% endif %}</p></section><section class="paper mc-bento-stock"><h2>{% translate "Refill alerts" %}</h2><strong class="big">{{ alerts|length }}</strong><p class="muted">{% translate "Review your estimated supply and upcoming refills." %}</p><a class="mc-text-link" href="{% url 'refills' %}">{% translate "Refill" %} ↗</a></section>
+<section class="paper next-appointment"><h2>{% translate "Upcoming appointment" %}</h2>{% if next_visit %}<div class="visit-line"><time class="calendar-tab">{{ next_visit.starts_at|date:'D' }}<b>{{ next_visit.starts_at|date:'j' }}</b>{{ next_visit.starts_at|date:'M' }}</time><div><h3>{{ next_visit.clinic }}</h3><p>{{ next_visit.starts_at|date:'g:i A' }} · {{ next_visit.doctor }}</p></div></div><div class="actions"><a class="btn btn-p" href="{% url 'visit' next_visit.pk %}">{% translate "View visit" %}</a>{% if next_visit.assigned_doctor_id %}<a class="btn btn-o" href="{% url 'visit_chat' next_visit.pk %}">{% translate "Message doctor" %}</a>{% endif %}</div>{% else %}<p>{% translate "No upcoming appointment recorded." %}</p><a class="btn btn-o" href="{% url 'visit_add' %}">{% translate "Add appointment" %}</a>{% endif %}</section>
+
+
+<section class="paper mc-bento-chat"><h2>{% translate "Doctor messages" %}</h2>{% if next_visit.assigned_doctor_id %}<a class="mc-text-link" href="{% url 'visit_chat' next_visit.pk %}">{% translate "Message doctor" %} ↗</a>{% else %}<a class="mc-text-link" href="{% url 'appointments' %}">{% translate "Appointments" %} ↗</a>{% endif %}</section><section class="paper mc-bento-alert"><h2>{% translate "Notifications" %}</h2><p class="muted">{{ unread_count }} {% translate "Unread" %}</p><a class="mc-text-link" href="{% url 'notifications' %}">{% translate "Open details" %} ↗</a></section></div>
 {% for m in alerts %}
 <section class="stock-strip"><div><strong>{{ m.name }}</strong> <span>{{ m.remaining }} {% translate "left" %}</span></div>
   <a class="btn btn-p" href="{% url 'refills' %}#stock-{{ m.pk }}">{% translate "Record refill" %}</a>
 </section>
 {% endfor %}
 
-<nav class="planner-links" aria-label="Dashboard shortcuts">
+<details class="card mc-quick-actions"><summary>{% translate "Quick actions" %}</summary><nav class="planner-links" aria-label="{% translate 'Quick actions' %}">
   <a class="btn btn-o" href="{% url 'appointments' %}">{% translate "Appointments" %}</a>
   <a class="btn btn-o" href="{% url 'med_add' %}">{% translate "＋ Add a medicine" %}</a>
   <a class="btn btn-o" href="{% url 'history' %}">{% translate "Dose history" %}</a>
   <a class="btn btn-o" href="{% url 'bp' %}">{% translate "Log blood pressure" %}</a>
-</nav>
+</nav></details>
 {% endblock %}

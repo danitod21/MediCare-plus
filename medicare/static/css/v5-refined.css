@@ -1,0 +1,47 @@
+/* Refine the original V5 typography, spacing and card hierarchy. */
+.mc-v5 { --v5-focus: #005eaa; }
+[data-theme="dark"] .mc-v5 { --v5-focus: #a7d3ff; }
+.mc-v5 :focus-visible { outline: 3px solid var(--v5-focus); outline-offset: 3px; }
+.mc-v5 main { scroll-padding-block: 6rem; }
+.mc-v5 #sign-in { scroll-margin-top: 100px; }
+.mc-v5 .v5-safety {
+  display: flex; gap: .75rem; align-items: baseline;
+  padding: .8rem 1.1rem; margin: 0 0 14px;
+  border: 1px solid var(--line); border-inline-start: 3px solid var(--teal);
+  border-radius: 14px; background: var(--surface); color: var(--ink);
+}
+.mc-v5 .v5-safety strong { flex-shrink: 0; color: var(--teal); }
+.mc-landing .hero-copy h1 { letter-spacing: -.055em; text-wrap: balance; }
+.mc-landing .hero-copy .lead { max-width: 32rem; }
+.mc-landing .hero-copy .actions { gap: 12px; }
+.mc-landing .hero-scroll.mc-active { height: 142svh; }
+.mc-landing .story {
+  min-height: clamp(340px, 68svh, 680px);
+  box-shadow: 0 10px 36px #123b380b;
+}
+.mc-landing .story .story-copy h2 { opacity: 1; }
+.mc-landing .story .chapter-num { display: none; }
+.mc-landing .story p { line-height: 1.55; }
+.mc-landing .story-intro { padding-top: clamp(48px, 8vw, 94px); }
+.mc-v5 .mc-bento > .paper { padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); }
+.mc-v5 .mc-bento > .next-card {
+  background: linear-gradient(145deg, var(--hero), var(--surface) 80%);
+  border-color: color-mix(in srgb, var(--teal) 38%, var(--line));
+}
+.mc-bento .dose-clock { color: var(--teal); font-size: clamp(1.55rem, 3vw, 2.15rem); font-variant-numeric: tabular-nums; }
+.mc-v5 .mc-bento .entry summary { min-height: 52px; gap: 6px 12px; }
+.mc-bento .badge { width: fit-content; min-height: 26px; padding: 3px 9px; }
+.mc-bento .badge.b-ok { background: var(--hero); color: var(--teal); }
+.mc-v5 .mc-bento .actions { margin-top: 12px; }
+@media (min-width: 851px) {
+  .mc-bento .next-card, .mc-bento .notebook { grid-column: span 3; }
+  .mc-bento .mc-bento-overview, .mc-bento .mc-bento-stock,
+  .mc-bento .next-appointment { grid-column: span 2; }
+  .mc-bento .mc-bento-chat, .mc-bento .mc-bento-alert { grid-column: span 3; }
+}
+@media (max-width: 650px) {
+  .mc-landing .hero-copy h1 { font-size: clamp(2.2rem, 9.5vw, 3.5rem); }
+  .mc-landing .hero-copy .lead { font-size: 1.05rem; }
+  .mc-landing .story { min-height: 0; }
+  .mc-v5 .v5-safety { display: block; }
+}

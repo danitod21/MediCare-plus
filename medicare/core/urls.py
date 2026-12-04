@@ -1,11 +1,13 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import views as v
 from . import visits, online
 from .monitor import patient_monitor
 
 urlpatterns = [
+    path("settings/", TemplateView.as_view(template_name="preferences.html"), name="preferences"),
     path("api/cron/tick/", online.cron_tick, name="cron_tick"),
     path("notifications/", online.inbox, name="notifications"),
     path("notifications/read/", online.read_notices, name="notifications_read"),

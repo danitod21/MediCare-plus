@@ -1,0 +1,2 @@
+{% load i18n %}
+<section class="card sign-in mc-auth" id="sign-in"><h2>{% translate "Welcome back" %}</h2><p>{% translate "Sign in to view your medicines and reminders." %}</p><form method="post" action="{% url 'landing' %}#sign-in">{% csrf_token %}{% include '_form.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-p btn-block">{% translate "Sign in" %}</button></form><p class="mt muted">{% translate "New here?" %}</p><a class="btn btn-o btn-block" href="{% url 'register' %}">{% translate "Create an account" %}</a></section>
