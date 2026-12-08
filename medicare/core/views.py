@@ -12,6 +12,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
 
 from . import services
 from .forms import (BMIForm, BPForm, GrantForm, LoginForm, MedicationForm, RegisterForm,
@@ -43,6 +44,8 @@ class Landing(LoginView):
     redirect_authenticated_user = True
 
     def get_default_redirect_url(self):
+        if self.request.user.role == "doctor" and not self.request.user.has_perm("core.monitor_patients"):
+            return reverse("doctor_schedule")
         if self.request.user.has_perm("core.monitor_patients"):
             return reverse("patient_monitor")
         return super().get_default_redirect_url()
@@ -76,6 +79,8 @@ def dashboard(request):
         "next_visit": user.appointments.filter(cancelled=False, starts_at__gte=now).first(),
         "items": items,
         "alerts": [m for m in meds if m.needs_refill],
+        "taken_n": sum(i["state"] == "taken" for i in items),
+        "unconfirmed_n": sum(i["state"] == "unconfirmed" for i in items),
         "summary": f"{done} of {len(items)} doses answered today" if items else "",
     })
 
@@ -93,6 +98,8 @@ def med_add(request):
         med = form.save(commit=False)
         med.user = request.user
         med.save()
+        from .online import audit
+        audit(request.user, request.user, "Medicine added", med.pk)
         t = form.cleaned_data.get("first_dose_time")
         if t:
             Schedule.objects.create(medication=med, time=t)
@@ -107,6 +114,8 @@ def med_edit(request, pk):
     form = MedicationForm(request.POST or None, instance=med, editing=True)
     if form.is_valid():
         form.save()
+        from .online import audit
+        audit(request.user, request.user, "Medicine edited", med.pk)
         messages.success(request, f"{med.name} updated.")
         return redirect("med_list")
     return render(request, "med_form.html", {"form": form, "title": f"Edit {med.name}", "med": med})
@@ -117,6 +126,8 @@ def med_edit(request, pk):
 def med_delete(request, pk):
     med = get_object_or_404(Medication, pk=pk, user=request.user)
     med.delete()
+    from .online import audit
+    audit(request.user, request.user, "Medicine removed", pk)
     messages.success(request, f"{med.name} deleted.")
     return redirect("med_list")
 
@@ -131,12 +142,16 @@ def reminders(request):
             gform = SettingsForm(request.POST, instance=user)
             if gform.is_valid():
                 gform.save()
+                from .online import audit
+                audit(request.user, request.user, "Reminder preferences saved")
                 messages.success(request, "Saved.")
                 return redirect("reminders")
         else:
             sform = ScheduleForm(user, request.POST)
             if sform.is_valid():
-                sform.save()
+                slot = sform.save()
+                from .online import audit
+                audit(request.user, request.user, "Reminder added", slot.pk)
                 messages.success(request, "Reminder added.")
                 return redirect("reminders")
     return render(request, "reminders.html", {
@@ -148,6 +163,8 @@ def reminders(request):
 @require_POST
 def schedule_delete(request, pk):
     get_object_or_404(Schedule, pk=pk, medication__user=request.user).delete()
+    from .online import audit
+    audit(request.user, request.user, "Reminder removed", pk)
     messages.success(request, "Reminder removed.")
     return redirect("reminders")
 
@@ -167,6 +184,8 @@ def dose_respond(request):
             schedule=s, due_at=services.due_at(s, now.date()), defaults={"medication": s.medication})
     log.status, log.responded_at = action, now
     log.save(update_fields=["status", "responded_at"])
+    from .online import audit
+    audit(request.user, request.user, "Dose outcome recorded", log.pk)
     messages.success(request, f"{log.medication.name}: marked {action}.")
     return redirect(_safe_next(request, "dashboard"))
 
@@ -207,6 +226,8 @@ def refill_add(request, pk):
     med.starting_quantity += qty
     med.refill_alerted_on = None
     med.save(update_fields=["starting_quantity", "refill_alerted_on"])
+    from .online import audit
+    audit(request.user, request.user, "Refill recorded", med.pk)
     messages.success(request, f"Added {qty} to {med.name}.")
     return redirect("refills")
 
@@ -232,6 +253,8 @@ def bp(request):
         r = form.save(commit=False)
         r.user = request.user
         r.save()
+        from .online import audit
+        audit(request.user, request.user, "Blood pressure reading saved", r.pk)
         messages.success(request, "Reading saved.")
         return redirect("bp")
     readings = request.user.bp_readings.all()[:30]
@@ -246,6 +269,8 @@ def bp(request):
 @require_POST
 def bp_delete(request, pk):
     get_object_or_404(BPReading, pk=pk, user=request.user).delete()
+    from .online import audit
+    audit(request.user, request.user, "Blood pressure reading removed", pk)
     messages.success(request, "Reading deleted.")
     return redirect("bp")
 
@@ -262,7 +287,9 @@ def caregivers(request):
         d = form.cleaned_data
         CaregiverLink.objects.update_or_create(
             patient=user, caregiver=form.caregiver,
-            defaults={"share_meds": d["share_meds"], "share_bp": d["share_bp"], "share_visits": d["share_visits"]})
+            defaults={"share_meds": d["share_meds"], "share_bp": d["share_bp"], "share_visits": d["share_visits"], "reminder_alerts": d["reminder_alerts"]})
+        from .online import audit
+        audit(request.user, request.user, "Caregiver permissions saved")
         messages.success(request, f"Access saved for {form.caregiver.username}.")
         return redirect("caregivers")
     return render(request, "caregivers.html", {
@@ -273,6 +300,8 @@ def caregivers(request):
 @require_POST
 def caregiver_revoke(request, pk):
     get_object_or_404(CaregiverLink, pk=pk, patient=request.user).delete()
+    from .online import audit
+    audit(request.user, request.user, "Caregiver access revoked", pk)
     messages.success(request, "Access removed.")
     return redirect("caregivers")
 
@@ -301,21 +330,57 @@ def push_subscribe(request):
         data = json.loads(request.body)
         endpoint, keys = data["endpoint"], data["keys"]
         p256dh, auth = keys["p256dh"], keys["auth"]
-        assert endpoint.startswith("https://")
+        from .notifications import safe_endpoint
+        if not safe_endpoint(endpoint) or not all(isinstance(k,str) and 0 < len(k) <= 255 for k in (p256dh,auth)):
+            raise ValueError
     except (ValueError, KeyError, TypeError, AssertionError):
         return JsonResponse({"ok": False}, status=400)
-    PushSubscription.objects.update_or_create(
-        endpoint=endpoint, defaults={"user": request.user, "p256dh": p256dh, "auth": auth})
+    # A browser may change accounts; never send another user's queued events to this endpoint.
+    from django.db import transaction
+    with transaction.atomic():
+        sub, created = PushSubscription.objects.select_for_update().get_or_create(
+            endpoint=endpoint, defaults={"user": request.user, "p256dh": p256dh, "auth": auth})
+        if not created and sub.user_id != request.user.pk:
+            from .models import PushDelivery
+            PushDelivery.objects.filter(subscription=sub).delete()
+        sub.user, sub.p256dh, sub.auth = request.user, p256dh, auth
+        sub.save(update_fields=["user","p256dh","auth"])
     return JsonResponse({"ok": True})
 
 
-@patient_required
+@login_required
 @require_POST
 def push_test(request):
-    n = services.send_push(request.user, "MediCare+ test", "Notifications are working on this device.")
-    messages.success(request, f"Test sent to {n} device(s).") if n else messages.error(
-        request, "No notification sent. Turn on notifications on this device first.")
-    return redirect("reminders")
+    from .notifications import deliver
+
+    subscriptions = list(request.user.push_subs.all())
+    if not services.push_ready():
+        messages.error(request, "Web Push is not configured on the server.")
+    elif not subscriptions:
+        messages.error(request, "No devices are registered. Turn on notifications on this device first.")
+    else:
+        accepted = sum(deliver(sub, "MediCare+ test", "This is a test notification.", "/notifications/")
+                       for sub in subscriptions)
+        if accepted:
+            messages.success(request, f"The push service accepted the test for {accepted} of {len(subscriptions)} registered device(s).")
+        elif not request.user.push_subs.exists():
+            messages.error(request, "The device subscription expired. Turn on notifications again and retry the test.")
+        else:
+            messages.error(request, "The push service did not accept the test. Check the server's VAPID configuration and try again.")
+    return redirect("notifications" if request.POST.get("inbox") else "reminders" if request.user.is_patient else "notifications")
+
+
+@login_required
+@require_POST
+def push_unsubscribe(request):
+    try:
+        endpoint = json.loads(request.body)["endpoint"]
+        if not isinstance(endpoint, str):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        return JsonResponse({"ok":False}, status=400)
+    request.user.push_subs.filter(endpoint=endpoint).delete()
+    return JsonResponse({"ok":True})
 
 
 def service_worker(request):

@@ -1,8 +1,8 @@
-{% if form.non_field_errors %}<div class="alert error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% load i18n mc_i18n %}{% if form.non_field_errors %}<div class="alert error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
 {% for f in form %}<div class="field{% if f.field.widget.allow_multiple_selected %} checks{% endif %}">
-{% if f.field.widget.allow_multiple_selected %}<div class="lbl">{{ f.label }}</div>{{ f }}
-{% elif f.field.widget.input_type == "checkbox" %}<label class="one">{{ f }} <span>{{ f.label }}</span></label>
-{% else %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
-{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}
+{% if f.field.widget.allow_multiple_selected %}<div class="lbl">{{ f.label|ui }}</div>{{ f }}
+{% elif f.field.widget.input_type == "checkbox" %}<label class="one">{{ f }} <span>{{ f.label|ui }}</span></label>
+{% else %}<label for="{{ f.id_for_label }}">{{ f.label|ui }}</label>{{ f }}{% endif %}
+{% if f.help_text %}<div class="help">{{ f.help_text|ui }}</div>{% endif %}
 {% for e in f.errors %}<div class="ferr" role="alert">⚠ {{ e }}</div>{% endfor %}
 </div>{% endfor %}

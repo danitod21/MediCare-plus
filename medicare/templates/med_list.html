@@ -1,19 +1,19 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n mc_i18n %}
 {% block title %}Medicines · MediCare+{% endblock %}
 {% block content %}
-<div class="head"><h1>My medicines</h1><a class="btn btn-p" href="{% url 'med_add' %}">+ Add</a></div>
+<div class="head"><h1>{% translate "My medicines" %}</h1><a class="btn btn-p" href="{% url 'med_add' %}">{% translate "+ Add" %}</a></div>
 <div class="row g-3">
 {% for m in meds %}
   <div class="col-12 col-md-6"><div class="card h100">
-    <div class="dose-row"><div class="grow"><h2>{{ m.name }}</h2><div class="muted">{{ m.dosage }}{% if m.dosage and m.units_per_dose > 1 %} · {% endif %}{% if m.units_per_dose > 1 %}{{ m.units_per_dose }} per dose{% endif %}</div></div>
-      {% if m.needs_refill %}<span class="badge b-refill"><span aria-hidden="true">⚠️</span> Refill soon</span>{% else %}<span class="badge b-taken"><span aria-hidden="true">✅</span> Stock OK</span>{% endif %}</div>
-    <p class="stat"><strong>{{ m.remaining }}</strong> left{% if m.days_left is not None %} · about {{ m.days_left }} day{{ m.days_left|pluralize }}{% endif %}</p>
-    <p class="muted">{% for s in m.schedules.all %}{{ s.time|time:"g:i A" }}{% if not forloop.last %}, {% endif %}{% empty %}No reminder times yet{% endfor %}</p>
+    <div class="dose-row"><div class="grow"><h2>{{ m.name }}</h2><div class="muted">{{ m.dosage }}{% if m.dosage and m.units_per_dose > 1 %} · {% endif %}{% if m.units_per_dose > 1 %}{{ m.units_per_dose }} {% translate "per dose" %}{% endif %}</div></div>
+      {% if m.needs_refill %}<span class="badge b-refill"><span aria-hidden="true">⚠️</span> {% translate "Refill soon" %}</span>{% else %}<span class="badge b-taken"><span aria-hidden="true">✅</span> {% translate "Stock OK" %}</span>{% endif %}</div>
+    <p class="stat"><strong>{{ m.remaining }}</strong> {% translate "left" %}{% if m.days_left is not None %} · about {{ m.days_left }} day{{ m.days_left|pluralize }}{% endif %}</p>
+    <p class="muted">{% for s in m.schedules.all %}{{ s.time|time:"g:i A" }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "No reminder times yet" %}{% endfor %}</p>
     {% if m.instructions %}<p>{{ m.instructions }}</p>{% endif %}
-    <div class="actions"><a class="btn btn-o" href="{% url 'med_edit' m.pk %}">Edit</a><a class="btn btn-o" href="{% url 'reminders' %}">Times</a></div>
+    <div class="actions"><a class="btn btn-o" href="{% url 'med_edit' m.pk %}">{% translate "Edit" %}</a><a class="btn btn-o" href="{% url 'reminders' %}">{% translate "Times" %}</a></div>
   </div></div>
 {% empty %}
-  <div class="col-12"><div class="card"><p>You have not added any medicines yet.</p><a class="btn btn-p" href="{% url 'med_add' %}">Add your first medicine</a></div></div>
+  <div class="col-12"><div class="card"><p>{% translate "You have not added any medicines yet." %}</p><a class="btn btn-p" href="{% url 'med_add' %}">{% translate "Add your first medicine" %}</a></div></div>
 {% endfor %}
 </div>
 {% endblock %}

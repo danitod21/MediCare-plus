@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  {% include "_v3_fonts.html" %}
+  <link rel="stylesheet" href="{% static 'css/v3-theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/v3-admin.css' %}">
+{% endblock %}

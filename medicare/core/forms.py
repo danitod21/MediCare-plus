@@ -101,6 +101,7 @@ class BPForm(Styled, forms.ModelForm):
 
 class GrantForm(Styled, forms.Form):
     share_visits = forms.BooleanField(required=False, label="Share my appointment dates, doctor and location")
+    reminder_alerts = forms.BooleanField(required=False, label="Send this caregiver generic reminder alerts for shared information")
     username = forms.CharField(label="Caregiver's username", max_length=150)
     share_meds = forms.BooleanField(required=False, initial=True, label="Let them see my medicines and doses")
     share_bp = forms.BooleanField(required=False, label="Let them see my blood pressure log")

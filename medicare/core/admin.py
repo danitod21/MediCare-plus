@@ -10,3 +10,5 @@ class AccountAdmin(UserAdmin):
 for m in (models.Medication, models.Schedule, models.DoseLog, models.CaregiverLink,
           models.BPReading, models.PushSubscription):
     admin.site.register(m)
+
+admin.site.register(models.Appointment)

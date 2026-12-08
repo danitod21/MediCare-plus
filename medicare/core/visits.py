@@ -22,7 +22,18 @@ class VisitForm(Styled, forms.ModelForm):
 
     class Meta:
         model = Appointment
-        fields = ["starts_at", "clinic", "doctor", "location", "remind"]
+        fields = ["starts_at", "clinic", "doctor", "location", "remind", "assigned_doctor"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        f = self.fields["assigned_doctor"]
+        f.queryset = User.objects.filter(role=User.Role.DOCTOR, is_active=True).order_by("username")
+        f.label = "MediCare+ doctor account (optional)"
+        f.help_text = "Choose only the doctor you know. They can read this visit conversation and reschedule it."
+        if self.instance.pk and self.instance.assigned_doctor_id:
+            f.queryset = User.objects.filter(pk=self.instance.assigned_doctor_id)
+            f.disabled = True
+            f.help_text = "This visit is linked to a doctor. Create a new visit for a different doctor."
 
 
 class PreparationForm(Styled, forms.ModelForm):
@@ -47,6 +58,8 @@ def planner(request, pk=None):
     form = PreparationForm(request.POST if request.method == "POST" else None, instance=current)
     if request.method == "POST" and form.is_valid():
         form.save(commit=False).save(update_fields=["packed", "questions", "notes"])
+        from .online import audit
+        audit(request.user, request.user, "Visit preparation saved", current.pk)
         messages.success(request, "Visit preparation saved.")
         return redirect("visit", pk=current.pk)
     others = visits.exclude(pk=current.pk) if current else visits
@@ -76,6 +89,12 @@ def edit_visit(request, pk=None):
             visit.save(update_fields=fields)
         else:
             visit.save()
+        from .online import audit
+        from .notifications import enqueue
+        from uuid import uuid4
+        audit(request.user, request.user, "Appointment saved", visit.pk)
+        if visit.assigned_doctor_id and (not instance or form.changed_data):
+            enqueue(visit.assigned_doctor, f"visit-update:{visit.pk}:{uuid4().hex}", "Appointment updated", "Review your appointment schedule.", f"/appointments/{visit.pk}/chat/")
         return redirect("visit", pk=visit.pk)
     return render(request, "appointment_form.html", {"form": form, "visit": instance})
 
@@ -86,6 +105,11 @@ def cancel_visit(request, pk):
     visit = get_object_or_404(request.user.appointments, pk=pk)
     visit.cancelled = True
     visit.save(update_fields=["cancelled"])
+    from .online import audit
+    from .notifications import enqueue
+    audit(request.user, request.user, "Appointment cancelled", pk)
+    if visit.assigned_doctor_id:
+        enqueue(visit.assigned_doctor, f"cancelled:{pk}", "Appointment cancelled", "Review your schedule.", f"/appointments/{pk}/chat/")
     return redirect("visit", pk=pk)
 
 

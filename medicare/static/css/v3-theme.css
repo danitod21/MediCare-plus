@@ -1,0 +1,8 @@
+:root{color-scheme:light;--ivory:#f6f2e9;--olive:#30392c;--sage:#505e3e;--linen:#e8e8da;--forest:#222b21;--light:#d9e3c5;--paper:#fffdf6;--line:#a8b19a;--focus:#356830}
+:root[data-theme=dark]{color-scheme:dark;--ivory:#222b21;--olive:#f6f2e9;--sage:#d9e3c5;--linen:#30392c;--paper:#2a3528;--line:#879479;--focus:#d9e3c5}
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --editorial-primary: var(--olive);
+  --editorial-on-primary: var(--ivory);
+}

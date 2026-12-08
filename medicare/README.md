@@ -48,8 +48,30 @@ python manage.py genvapid           # prints VAPID_PUBLIC_KEY and VAPID_PRIVATE_
 export VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_CLAIM_EMAIL=you@example.com
 ```
 
-Then sign in, open **Remind** and tap *Turn on notifications* on each device. Without VAPID keys the app works
-normally; reminders just show on the Home page.
+Then sign in on your deployment's stable HTTPS URL. Open **Notifications**, select
+**Turn on notifications**, and then **Send a test**. On iPhone or iPad,
+add the site to your Home Screen and open it from there first. Web Push
+subscriptions are specific to the website origin, so repeat setup after
+switching domains. The test checks device delivery independently of the
+scheduler. Keep both VAPID keys from the same pair. After a key rotation,
+turn notifications on again on each device.
+
+### Scheduling reminders on Vercel
+
+An always-on scheduler must call `/api/cron/tick/` every minute for timely
+reminders. Set `CRON_SECRET` in the deployment and send
+`Authorization: Bearer <CRON_SECRET>` with each request. The endpoint accepts
+POST from an external scheduler and GET from Vercel Cron. Use the stable
+Preview URL and a Preview-only secret for testing. If Vercel Deployment
+Protection is enabled, the scheduler also needs authorized access to the
+deployment.
+
+Use a scheduler that supports the required frequency and authorization
+header. Vercel Cron can call the endpoint when the project's plan supports
+the frequency. No cron schedule is enabled by default. The endpoint reports
+how many pushes the provider accepted, which can be zero when no
+notifications are due. A successful test push alone does not verify that
+the scheduled endpoint is being called.
 
 ## Deploy (HTTPS)
 

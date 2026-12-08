@@ -1,0 +1,14 @@
+{% load i18n %}
+<section class="wrap section" id="sign-in" aria-labelledby="v3-sign-in-title">
+  <div class="sample sign-in-panel">
+    <h2 id="v3-sign-in-title">{% translate "Welcome back" %}</h2>
+    <p>{% translate "Sign in to view your medicines and reminders." %}</p>
+    <form method="post" action="{% url 'landing' %}#sign-in">
+      {% csrf_token %}
+      {% include "_form.html" %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="button" type="submit">{% translate "Sign in" %}</button>
+    </form>
+    <p><a href="{% url 'register' %}">{% translate "Create an account" %}</a></p>
+  </div>
+</section>

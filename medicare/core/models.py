@@ -144,6 +144,7 @@ class DoseLog(models.Model):
 
 
 class CaregiverLink(models.Model):
+    reminder_alerts = models.BooleanField("Send this caregiver reminder alerts", default=False)
     share_visits = models.BooleanField("Appointment dates and locations", default=False)
     patient = models.ForeignKey(User, on_delete=models.CASCADE, related_name="caregiver_links")
     caregiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name="patient_links")
@@ -177,6 +178,7 @@ class PushSubscription(models.Model):
 
 class Appointment(models.Model):
     patient = models.ForeignKey(User, on_delete=models.CASCADE, related_name="appointments")
+    assigned_doctor = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="assigned_visits")
     starts_at = models.DateTimeField("Date and time")
     clinic = models.CharField(max_length=100)
     doctor = models.CharField(max_length=100, blank=True)
@@ -191,3 +193,51 @@ class Appointment(models.Model):
     class Meta:
         ordering = ["starts_at", "pk"]
         indexes = [models.Index(fields=["patient", "starts_at"])]
+
+
+class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="notifications")
+    key = models.CharField(max_length=200)
+    title = models.CharField(max_length=100)
+    body = models.CharField(max_length=240)
+    path = models.CharField(max_length=200, default="/notifications/")
+    caregiver_link = models.ForeignKey(CaregiverLink, null=True, blank=True, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+        constraints = [models.UniqueConstraint(fields=["user", "key"], name="unique_user_notification")]
+
+
+class PushDelivery(models.Model):
+    notification = models.ForeignKey(Notification, on_delete=models.CASCADE, related_name="deliveries")
+    subscription = models.ForeignKey(PushSubscription, on_delete=models.CASCADE)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    next_try = models.DateTimeField(default=timezone.now, db_index=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["notification", "subscription"], name="unique_notification_device")]
+
+
+class AppointmentMessage(models.Model):
+    appointment = models.ForeignKey(Appointment, on_delete=models.CASCADE, related_name="conversation")
+    sender = models.ForeignKey(User, on_delete=models.CASCADE)
+    text = models.CharField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "pk"]
+
+
+class Activity(models.Model):
+    actor = models.ForeignKey(User, null=True, on_delete=models.SET_NULL)
+    subject = models.ForeignKey(User, on_delete=models.CASCADE, related_name="activity")
+    action = models.CharField(max_length=80)
+    object_id = models.PositiveBigIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]

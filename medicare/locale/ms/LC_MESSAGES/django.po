@@ -1,0 +1,1308 @@
+# Malay translations for MediCare+.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the MediCare+ project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: MediCare+ VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 06:13+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: ms <LL@li.org>\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Apply"
+msgstr "Guna"
+
+msgid "Skip to content"
+msgstr "Langkau ke kandungan"
+
+msgid "Patient monitor"
+msgstr "Pemantauan pesakit"
+
+msgid "Schedule"
+msgstr "Jadual"
+
+msgid "Today"
+msgstr "Hari ini"
+
+msgid "Meds"
+msgstr "Ubat"
+
+msgid "Alerts"
+msgstr "Peringatan"
+
+msgid "Refill"
+msgstr "Isi semula"
+
+msgid "Patients"
+msgstr "Pesakit"
+
+msgid "More"
+msgstr "Lagi"
+
+msgid "Notifications"
+msgstr "Pemberitahuan"
+
+msgid "Activity history"
+msgstr "Sejarah aktiviti"
+
+msgid "Admin analytics"
+msgstr "Analitik pentadbir"
+
+msgid "Administration"
+msgstr "Pentadbiran"
+
+msgid "Appointments"
+msgstr "Janji temu"
+
+msgid "📋 Dose history"
+msgstr "📋 Sejarah dos"
+
+msgid "Dose charts"
+msgstr "Carta dos"
+
+msgid "❤️ Blood pressure log"
+msgstr "❤️ Rekod tekanan darah"
+
+msgid "⚖️ BMI calculator"
+msgstr "⚖️ Kalkulator BMI"
+
+msgid "👥 Caregiver access"
+msgstr "👥 Akses penjaga"
+
+msgid "🚪 Log out ("
+msgstr "🚪 Log keluar ("
+
+msgid "🔔 Notifications"
+msgstr "🔔 Pemberitahuan"
+
+msgid "Appearance"
+msgstr "Paparan"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Light"
+msgstr "Cerah"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Pause animations"
+msgstr "Jeda animasi"
+
+msgid ""
+"MediCare+ is an organising aid, not medical advice. Always follow your "
+"doctor's or pharmacist's instructions."
+msgstr ""
+"MediCare+ ialah alat pengurusan, bukan nasihat perubatan. Sentiasa ikut "
+"arahan doktor atau ahli farmasi anda."
+
+msgid "Create your account"
+msgstr "Cipta akaun anda"
+
+msgid "Create account"
+msgstr "Cipta akaun"
+
+msgid "Create an account"
+msgstr "Cipta akaun"
+
+msgid "Already registered?"
+msgstr "Sudah berdaftar?"
+
+msgid "Sign in"
+msgstr "Log masuk"
+
+msgid "Welcome back"
+msgstr "Selamat kembali"
+
+msgid "Sign in to view your medicines and reminders."
+msgstr "Log masuk untuk melihat ubat dan peringatan anda."
+
+msgid "New here?"
+msgstr "Pengguna baharu?"
+
+msgid "Medication management, made human."
+msgstr "Pengurusan ubat yang mesra manusia."
+
+msgid "Your day."
+msgstr "Hari anda."
+
+msgid "In good hands."
+msgstr "Dalam jagaan yang baik."
+
+msgid ""
+"See what's due, record your doses and keep track of refills and appointments"
+" in one calm place."
+msgstr ""
+"Lihat jadual, rekod dos dan pantau bekalan serta janji temu di satu tempat."
+
+msgid "An organizing aid, not medical advice."
+msgstr "Alat pengurusan, bukan nasihat perubatan."
+
+msgid "Your day"
+msgstr "Hari anda"
+
+msgid "Medicine schedule"
+msgstr "Jadual ubat"
+
+msgid "Upcoming visit"
+msgstr "Lawatan akan datang"
+
+msgid "Refill awareness"
+msgstr "Pantau bekalan"
+
+msgid "Daily reminders"
+msgstr "Peringatan harian"
+
+msgid "Keep track of your scheduled medicines and recorded outcomes."
+msgstr "Pantau jadual ubat dan status yang direkodkan."
+
+msgid "Review your estimated supply and upcoming refills."
+msgstr "Semak anggaran bekalan dan keperluan isi semula."
+
+msgid "Care together"
+msgstr "Penjagaan bersama"
+
+msgid ""
+"Share selected information with a caregiver or coordinate a visit with your "
+"doctor."
+msgstr ""
+"Kongsi maklumat terpilih dengan penjaga atau selaraskan lawatan bersama "
+"doktor."
+
+msgid "Good morning"
+msgstr "Selamat pagi"
+
+msgid "Good afternoon"
+msgstr "Selamat tengah hari"
+
+msgid "Good evening"
+msgstr "Selamat petang"
+
+msgid "Confirmed taken"
+msgstr "Disahkan diambil"
+
+msgid "Taken"
+msgstr "Diambil"
+
+msgid "Skipped"
+msgstr "Dilangkau"
+
+msgid "Unconfirmed"
+msgstr "Belum disahkan"
+
+msgid "Due now"
+msgstr "Tiba masa"
+
+msgid "Upcoming"
+msgstr "Akan datang"
+
+msgid "Refill alerts"
+msgstr "Peringatan bekalan"
+
+msgid "Upcoming appointment"
+msgstr "Janji temu akan datang"
+
+msgid "Upcoming appointments"
+msgstr "Janji temu akan datang"
+
+msgid "View visit"
+msgstr "Lihat lawatan"
+
+msgid "Message doctor"
+msgstr "Mesej doktor"
+
+msgid "No upcoming appointment recorded."
+msgstr "Tiada janji temu akan datang direkodkan."
+
+msgid "Add appointment"
+msgstr "Tambah janji temu"
+
+msgid "Next dose"
+msgstr "Dos seterusnya"
+
+msgid "per dose"
+msgstr "setiap dos"
+
+msgid ""
+"No upcoming doses today. Select a dose in your schedule to review its "
+"status."
+msgstr ""
+"Tiada dos seterusnya hari ini. Pilih dos dalam jadual untuk menyemak status."
+
+msgid "No doses scheduled today."
+msgstr "Tiada dos dijadualkan hari ini."
+
+msgid "Manage reminders"
+msgstr "Urus peringatan"
+
+msgid "Today’s schedule"
+msgstr "Jadual hari ini"
+
+msgid "Your schedule will appear here when you add a reminder."
+msgstr "Jadual anda akan dipaparkan selepas peringatan ditambah."
+
+msgid "left"
+msgstr "baki"
+
+msgid "Record refill"
+msgstr "Rekod isi semula"
+
+msgid "＋ Add a medicine"
+msgstr "＋ Tambah ubat"
+
+msgid "Dose history"
+msgstr "Sejarah dos"
+
+msgid "Log blood pressure"
+msgstr "Rekod tekanan darah"
+
+msgid "Edit visit"
+msgstr "Sunting lawatan"
+
+msgid "Record a visit arranged with your clinic. Times use"
+msgstr "Rekod lawatan yang diatur dengan klinik. Masa menggunakan"
+
+msgid "Save appointment"
+msgstr "Simpan janji temu"
+
+msgid "Mark cancelled"
+msgstr "Tandakan dibatalkan"
+
+msgid "Doctor workspace"
+msgstr "Ruang kerja doktor"
+
+msgid "Appointment schedule"
+msgstr "Jadual janji temu"
+
+msgid "Appointments linked to your doctor account. Times use"
+msgstr "Janji temu yang dipautkan kepada akaun doktor anda. Masa menggunakan"
+
+msgid "Messages and reschedule"
+msgstr "Mesej dan jadual semula"
+
+msgid "Download calendar event"
+msgstr "Muat turun acara kalendar"
+
+msgid "No upcoming appointments assigned to you."
+msgstr "Tiada janji temu akan datang ditugaskan kepada anda."
+
+msgid "Past or cancelled"
+msgstr "Lepas atau dibatalkan"
+
+msgid "· Cancelled"
+msgstr "· Dibatalkan"
+
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+msgid "View conversation"
+msgstr "Lihat perbualan"
+
+msgid "No past appointments."
+msgstr "Tiada janji temu lepas."
+
+msgid "BMI calculator"
+msgstr "Kalkulator BMI"
+
+msgid "Calculate"
+msgstr "Kira"
+
+msgid "Your BMI"
+msgstr "BMI anda"
+
+msgid ""
+"BMI is a rough guide only and is not stored. Ask your doctor what it means "
+"for you."
+msgstr ""
+"BMI hanyalah panduan kasar dan tidak disimpan. Tanya doktor tentang "
+"maksudnya untuk anda."
+
+msgid "Blood pressure log"
+msgstr "Rekod tekanan darah"
+
+msgid "Average of the last 7 days:"
+msgstr "Purata 7 hari terakhir:"
+
+msgid "Add a reading"
+msgstr "Tambah bacaan"
+
+msgid "Save reading"
+msgstr "Simpan bacaan"
+
+msgid "Recent readings"
+msgstr "Bacaan terkini"
+
+msgid "Delete"
+msgstr "Padam"
+
+msgid "No readings yet."
+msgstr "Belum ada bacaan."
+
+msgid ""
+"This log only records numbers. It does not diagnose anything. Talk to your "
+"doctor about your readings."
+msgstr ""
+"Rekod ini hanya menyimpan angka, bukan diagnosis. Bincangkan bacaan dengan "
+"doktor anda."
+
+msgid "Reminders"
+msgstr "Peringatan"
+
+msgid "Phone notifications"
+msgstr "Pemberitahuan telefon"
+
+msgid "Reminder times"
+msgstr "Masa peringatan"
+
+msgid "Remove"
+msgstr "Buang"
+
+msgid "No times yet."
+msgstr "Belum ada masa."
+
+msgid "Add a medicine first, then set its reminder times here."
+msgstr "Tambah ubat dahulu, kemudian tetapkan masa peringatan di sini."
+
+msgid "Add a medicine"
+msgstr "Tambah ubat"
+
+msgid "Add a reminder time"
+msgstr "Tambah masa peringatan"
+
+msgid "Add reminder"
+msgstr "Tambah peringatan"
+
+msgid "Missed doses"
+msgstr "Dos terlepas"
+
+msgid ""
+"If you do not answer a reminder in time, the dose is shown as Unconfirmed."
+msgstr ""
+"Jika tiada respons terhadap peringatan, dos dipaparkan sebagai Belum "
+"disahkan."
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "My medicines"
+msgstr "Ubat saya"
+
+msgid "+ Add"
+msgstr "+ Tambah"
+
+msgid "Refill soon"
+msgstr "Isi semula tidak lama lagi"
+
+msgid "Stock OK"
+msgstr "Bekalan mencukupi"
+
+msgid "No reminder times yet"
+msgstr "Belum ada masa peringatan"
+
+msgid "Edit"
+msgstr "Sunting"
+
+msgid "Times"
+msgstr "Masa"
+
+msgid "You have not added any medicines yet."
+msgstr "Anda belum menambah ubat."
+
+msgid "Add your first medicine"
+msgstr "Tambah ubat pertama anda"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Delete this medicine"
+msgstr "Padam ubat ini"
+
+msgid "Skipped instead"
+msgstr "Tukar kepada Dilangkau"
+
+msgid "Taken instead"
+msgstr "Tukar kepada Diambil"
+
+msgid "✓ Mark taken"
+msgstr "✓ Tandakan diambil"
+
+msgid "Skip dose"
+msgstr "Langkau dos"
+
+msgid "No activity recorded yet."
+msgstr "Belum ada aktiviti direkodkan."
+
+msgid "Recent recorded changes since this feature was enabled."
+msgstr "Perubahan terkini sejak ciri ini diaktifkan."
+
+msgid "Next visit"
+msgstr "Lawatan seterusnya"
+
+msgid "Visit details"
+msgstr "Butiran lawatan"
+
+msgid "Linked doctor:"
+msgstr "Doktor dipautkan:"
+
+msgid "To message your doctor, link their MediCare+ account in Edit visit."
+msgstr ""
+"Untuk menghantar mesej, pautkan akaun MediCare+ doktor dalam Sunting "
+"lawatan."
+
+msgid "＋ Add appointment"
+msgstr "＋ Tambah janji temu"
+
+msgid "Download visit report (PDF)"
+msgstr "Muat turun laporan lawatan (PDF)"
+
+msgid "Add same-clinic follow-up"
+msgstr "Tambah susulan klinik sama"
+
+msgid "Prepare for my visit"
+msgstr "Persediaan lawatan saya"
+
+msgid "Save visit notes"
+msgstr "Simpan nota lawatan"
+
+msgid "Other appointments"
+msgstr "Janji temu lain"
+
+msgid "Appointment conversation"
+msgstr "Perbualan janji temu"
+
+msgid "Patient:"
+msgstr "Pesakit:"
+
+msgid "Doctor:"
+msgstr "Doktor:"
+
+msgid ""
+"For scheduling only. Not for emergencies or urgent medical advice. Messages "
+"appear when the page is refreshed."
+msgstr ""
+"Untuk penjadualan sahaja. Bukan untuk kecemasan atau nasihat perubatan "
+"segera. Mesej dipaparkan apabila halaman dimuat semula."
+
+msgid "No messages yet."
+msgstr "Belum ada mesej."
+
+msgid "Send message"
+msgstr "Hantar mesej"
+
+msgid "Reschedule appointment"
+msgstr "Jadual semula janji temu"
+
+msgid "The patient will be notified. Confirm the agreed time before saving."
+msgstr ""
+"Pesakit akan dimaklumkan. Sahkan masa yang dipersetujui sebelum menyimpan."
+
+msgid "Save new date"
+msgstr "Simpan tarikh baharu"
+
+msgid "Link your appointment to a MediCare+ doctor account to send a message."
+msgstr ""
+"Pautkan janji temu kepada akaun doktor MediCare+ untuk menghantar mesej."
+
+msgid "Back to appointments"
+msgstr "Kembali ke janji temu"
+
+msgid "Medication adherence"
+msgstr "Pematuhan jadual ubat"
+
+msgid ""
+"Recorded outcomes only. A recorded dose does not prove ingestion. "
+"Unconfirmed means no outcome recorded. Future doses are excluded."
+msgstr ""
+"Status yang direkodkan sahaja. Rekod dos tidak membuktikan ubat telah "
+"diambil. Belum disahkan bermaksud tiada status direkodkan. Dos akan datang "
+"tidak disertakan."
+
+msgid "7 days"
+msgstr "7 hari"
+
+msgid "30 days"
+msgstr "30 hari"
+
+msgid "Daily recorded outcomes"
+msgstr "Status harian yang direkodkan"
+
+msgid "% taken"
+msgstr "% diambil"
+
+msgid "No recorded outcomes"
+msgstr "Tiada status direkodkan"
+
+msgid "· Skipped"
+msgstr "· Dilangkau"
+
+msgid "· Unconfirmed"
+msgstr "· Belum disahkan"
+
+msgid "Remaining stock is estimated from the doses you mark as Taken."
+msgstr "Baki bekalan dianggarkan daripada dos yang ditandakan Diambil."
+
+msgid "Warning at"
+msgstr "Amaran pada"
+
+msgid "I refilled. Add quantity:"
+msgstr "Saya sudah mengisi semula. Tambah kuantiti:"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "No medicines yet."
+msgstr "Belum ada ubat."
+
+msgid ""
+"Review your reminders and appointment updates. Delivery may be delayed; your"
+" schedule remains the source of truth."
+msgstr ""
+"Semak peringatan dan kemas kini janji temu. Penghantaran mungkin lewat; "
+"rujuk jadual anda."
+
+msgid "Device notifications"
+msgstr "Pemberitahuan peranti"
+
+msgid "Mark all as read"
+msgstr "Tandakan semua telah dibaca"
+
+msgid "New"
+msgstr "Baharu"
+
+msgid "Open details"
+msgstr "Buka butiran"
+
+msgid "No notifications yet."
+msgstr "Belum ada pemberitahuan."
+
+msgid "Turn on notifications"
+msgstr "Hidupkan pemberitahuan"
+
+msgid "Turn off this device"
+msgstr "Matikan pada peranti ini"
+
+msgid "Send a test"
+msgstr "Hantar ujian"
+
+msgid ""
+"Web Push is not configured on the server. In-app notifications are still "
+"available."
+msgstr ""
+"Web Push belum disediakan pada pelayan. Pemberitahuan dalam aplikasi masih "
+"tersedia."
+
+msgid ""
+"Enable notifications on this device. On iPhone or iPad, open MediCare+ from "
+"your Home Screen to enable Web Push (supported iOS versions)."
+msgstr ""
+"Hidupkan pemberitahuan pada peranti ini. Pada iPhone atau iPad, buka "
+"MediCare+ daripada Skrin Utama untuk Web Push (versi iOS yang disokong)."
+
+msgid "Caregiver access"
+msgstr "Akses penjaga"
+
+msgid "Give access"
+msgstr "Beri akses"
+
+msgid "Save access"
+msgstr "Simpan akses"
+
+msgid "Who can see my information"
+msgstr "Siapa boleh melihat maklumat saya"
+
+msgid "Medicines and doses"
+msgstr "Ubat dan dos"
+
+msgid "Blood pressure"
+msgstr "Tekanan darah"
+
+msgid "· Reminder alerts enabled"
+msgstr "· Peringatan diaktifkan"
+
+msgid "Nothing shared"
+msgstr "Tiada perkongsian"
+
+msgid "Nobody has access yet."
+msgstr "Belum ada sesiapa mempunyai akses."
+
+msgid "My patients"
+msgstr "Pesakit saya"
+
+msgid "You have read-only access to the people below."
+msgstr "Anda hanya boleh melihat maklumat individu di bawah."
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "Nobody has given you access yet. Tell them your username:"
+msgstr "Belum ada sesiapa memberi akses. Berikan nama pengguna anda:"
+
+msgid ""
+"A caregiver can only look. They can never change your medicines, doses or "
+"readings. You choose what they see and can remove access at any time."
+msgstr ""
+"Penjaga hanya boleh melihat maklumat. Mereka tidak boleh mengubah ubat, dos "
+"atau bacaan anda. Anda memilih maklumat dan boleh membatalkan akses pada "
+"bila-bila masa."
+
+msgid "Medicines"
+msgstr "Ubat"
+
+msgid "Today's doses"
+msgstr "Dos hari ini"
+
+msgid "No doses today."
+msgstr "Tiada dos hari ini."
+
+msgid "No medicines."
+msgstr "Tiada ubat."
+
+msgid "Recent blood pressure"
+msgstr "Tekanan darah terkini"
+
+msgid "No readings."
+msgstr "Tiada bacaan."
+
+msgid "No upcoming visits."
+msgstr "Tiada lawatan akan datang."
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Clear search"
+msgstr "Kosongkan carian"
+
+msgid "Unconfirmed doses"
+msgstr "Dos belum disahkan"
+
+msgid "Refills due"
+msgstr "Bekalan perlu diisi semula"
+
+msgid "Latest blood pressure"
+msgstr "Tekanan darah terkini"
+
+msgid "No reading recorded"
+msgstr "Tiada bacaan direkodkan"
+
+msgid "View patient details"
+msgstr "Lihat butiran pesakit"
+
+msgid "No refill alerts."
+msgstr "Tiada peringatan bekalan."
+
+msgid "No patients match your search."
+msgstr "Tiada pesakit sepadan dengan carian."
+
+msgid "No patient accounts yet."
+msgstr "Belum ada akaun pesakit."
+
+msgid "Previous"
+msgstr "Sebelum"
+
+msgid "Page"
+msgstr "Halaman"
+
+msgid "of"
+msgstr "daripada"
+
+msgid "Next"
+msgstr "Seterusnya"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "Last 30 days"
+msgstr "30 hari terakhir"
+
+msgid "✅ Taken"
+msgstr "✅ Diambil"
+
+msgid "⏭️ Skipped"
+msgstr "⏭️ Dilangkau"
+
+msgid "❓ Unconfirmed"
+msgstr "❓ Belum disahkan"
+
+msgid "Mark as taken"
+msgstr "Tandakan diambil"
+
+msgid "Nothing to show yet."
+msgstr "Belum ada rekod."
+
+msgid "Aggregate system counts, for superusers only."
+msgstr "Jumlah keseluruhan sistem, untuk pentadbir utama sahaja."
+
+msgid "Django administration"
+msgstr "Pentadbiran Django"
+
+msgid "Recent activity"
+msgstr "Aktiviti terkini"
+
+msgid "Doctors"
+msgstr "Doktor"
+
+msgid "Caregivers"
+msgstr "Penjaga"
+
+msgid "Recorded doses"
+msgstr "Dos direkodkan"
+
+msgid "Unread notifications"
+msgstr "Pemberitahuan belum dibaca"
+
+msgid "Medication reminder"
+msgstr "Peringatan ubat"
+
+msgid "A scheduled dose is due. Open MediCare+ to review."
+msgstr "Dos berjadual tiba masa. Buka MediCare+ untuk semak."
+
+msgid "Unconfirmed dose"
+msgstr "Dos belum disahkan"
+
+msgid "No outcome has been recorded. Review your schedule."
+msgstr "Tiada status direkodkan. Semak jadual anda."
+
+msgid "Refill reminder"
+msgstr "Peringatan bekalan"
+
+msgid "Review your estimated medication supply."
+msgstr "Semak anggaran bekalan ubat anda."
+
+msgid "Appointment reminder"
+msgstr "Peringatan janji temu"
+
+msgid "You have an upcoming appointment."
+msgstr "Anda mempunyai janji temu akan datang."
+
+msgid "New appointment message"
+msgstr "Mesej janji temu baharu"
+
+msgid "Open MediCare+ to read your message."
+msgstr "Buka MediCare+ untuk membaca mesej."
+
+msgid "Appointment changed"
+msgstr "Janji temu diubah"
+
+msgid "Your doctor changed the appointment time. Review the new schedule."
+msgstr "Doktor mengubah masa janji temu. Semak jadual baharu."
+
+msgid "Message"
+msgstr "Mesej"
+
+msgid "New date and time"
+msgstr "Tarikh dan masa baharu"
+
+msgid "Username"
+msgstr "Nama pengguna"
+
+msgid "Password"
+msgstr "Kata laluan"
+
+msgid "Password confirmation"
+msgstr "Pengesahan kata laluan"
+
+msgid "Email address"
+msgstr "Alamat e-mel"
+
+msgid "I am a"
+msgstr "Saya ialah"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Strength / form"
+msgstr "Kekuatan / bentuk"
+
+msgid "Instructions"
+msgstr "Arahan"
+
+msgid "Units per dose"
+msgstr "Unit setiap dos"
+
+msgid "Total quantity received"
+msgstr "Jumlah kuantiti diterima"
+
+msgid "Warn me when only"
+msgstr "Beri amaran apabila tinggal"
+
+msgid "First daily reminder time"
+msgstr "Masa peringatan harian pertama"
+
+msgid "Date and time"
+msgstr "Tarikh dan masa"
+
+msgid "Clinic"
+msgstr "Klinik"
+
+msgid "Doctor"
+msgstr "Doktor"
+
+msgid "Room or address"
+msgstr "Bilik atau alamat"
+
+msgid "MediCare+ doctor account (optional)"
+msgstr "Akaun doktor MediCare+ (pilihan)"
+
+msgid "Questions for my doctor"
+msgstr "Soalan untuk doktor saya"
+
+msgid "Notes after the visit"
+msgstr "Nota selepas lawatan"
+
+msgid "What I have ready"
+msgstr "Persediaan saya"
+
+msgid "Height (cm)"
+msgstr "Tinggi (cm)"
+
+msgid "Weight (kg)"
+msgstr "Berat (kg)"
+
+msgid "Top number (systolic)"
+msgstr "Nombor atas (sistolik)"
+
+msgid "Bottom number (diastolic)"
+msgstr "Nombor bawah (diastolik)"
+
+msgid "Pulse (optional)"
+msgstr "Nadi (pilihan)"
+
+msgid "When"
+msgstr "Bila"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Caregiver's username"
+msgstr "Nama pengguna penjaga"
+
+msgid "Share my appointment dates, doctor and location"
+msgstr "Kongsi tarikh janji temu, doktor dan lokasi"
+
+msgid "Let them see my medicines and doses"
+msgstr "Benarkan melihat ubat dan dos saya"
+
+msgid "Let them see my blood pressure log"
+msgstr "Benarkan melihat rekod tekanan darah saya"
+
+msgid "Send this caregiver generic reminder alerts for shared information"
+msgstr "Hantar peringatan umum tentang maklumat dikongsi kepada penjaga ini"
+
+msgid "Settings"
+msgstr "Tetapan"
+
+msgid "Features"
+msgstr "Ciri-ciri"
+
+msgid "Main"
+msgstr "Utama"
+
+msgid "Visits"
+msgstr "Lawatan"
+
+msgid "Personalize your MediCare+ experience in one place."
+msgstr "Sesuaikan pengalaman MediCare+ anda di satu tempat."
+
+msgid "Personalization"
+msgstr "Pemperibadian"
+
+msgid "Applies across this browser."
+msgstr "Digunakan dalam pelayar ini."
+
+msgid "Decorative animations"
+msgstr "Animasi hiasan"
+
+msgid "Parallax and scroll reveal"
+msgstr "Paralaks dan paparan semasa menatal"
+
+msgid "Resume animations"
+msgstr "Sambung animasi"
+
+msgid "Account and preferences"
+msgstr "Akaun dan pilihan"
+
+msgid "Log out"
+msgstr "Log keluar"
+
+msgid "Care, in focus"
+msgstr "Penjagaan diutamakan"
+
+msgid "01 / THE CARE STUDIO"
+msgstr "01 / STUDIO PENJAGAAN"
+
+msgid "THE FUTURE OF EVERYDAY CARE"
+msgstr "MASA DEPAN PENJAGAAN HARIAN"
+
+msgid ""
+"Medication, appointments and connected care. Thoughtfully organized around "
+"your everyday life."
+msgstr ""
+"Ubat-ubatan, janji temu dan penjagaan berhubung. Disusun untuk kehidupan "
+"harian anda."
+
+msgid "Discover more"
+msgstr "Ketahui lebih lanjut"
+
+msgid "Scroll to explore the layers"
+msgstr "Tatal untuk meneroka lapisan"
+
+msgid "Thoughtful by design"
+msgstr "Direka dengan teliti"
+
+msgid "A little care."
+msgstr "Sedikit penjagaan."
+
+msgid "At every step."
+msgstr "Pada setiap langkah."
+
+msgid "Scroll through four chapters. See how each tool fits into your day."
+msgstr ""
+"Tatal melalui empat bahagian. Lihat bagaimana setiap alat membantu rutin "
+"harian anda."
+
+msgid "Everyday care"
+msgstr "Penjagaan harian"
+
+msgid "A clearer daily routine."
+msgstr "Rutin harian yang lebih jelas."
+
+msgid ""
+"Keep your daily schedule, recorded doses and estimated remaining supply "
+"together."
+msgstr ""
+"Simpan jadual harian, rekod dos dan anggaran baki bekalan di satu tempat."
+
+msgid "Your next visit, in view."
+msgstr "Lawatan seterusnya, mudah dilihat."
+
+msgid ""
+"See your upcoming appointment at a glance and request a different date when "
+"needed."
+msgstr "Lihat janji temu akan datang dan minta tarikh lain apabila perlu."
+
+msgid "A conversation, not a complication."
+msgstr "Perbualan yang memudahkan."
+
+msgid ""
+"Keep appointment-related conversations in one place, with replies and "
+"schedule updates."
+msgstr ""
+"Simpan perbualan janji temu, balasan dan kemas kini jadual di satu tempat."
+
+msgid "A little reminder. A little reassurance."
+msgstr "Sedikit peringatan. Sedikit ketenangan."
+
+msgid ""
+"Medication and appointment reminders are planned to help you stay organized."
+" Background delivery is still under testing."
+msgstr ""
+"Peringatan ubat dan janji temu membantu anda mengurus jadual. Penghantaran "
+"di latar belakang masih dalam ujian."
+
+msgid "Illustrative example"
+msgstr "Contoh ilustrasi"
+
+msgid "Today's plan"
+msgstr "Rancangan hari ini"
+
+msgid "3 scheduled"
+msgstr "3 dijadualkan"
+
+msgid "Morning medication"
+msgstr "Ubat pagi"
+
+msgid "Afternoon medication"
+msgstr "Ubat petang"
+
+msgid "Sample dose history · 1 of 3 recorded"
+msgstr "Contoh sejarah dos · 1 daripada 3 direkodkan"
+
+msgid "Scheduled"
+msgstr "Dijadualkan"
+
+msgid "DEC"
+msgstr "DIS"
+
+msgid "Medical follow-up"
+msgstr "Susulan perubatan"
+
+msgid "10:00 AM · Doctor visit"
+msgstr "10:00 pagi · Lawatan doktor"
+
+msgid "Request a new date ↗"
+msgstr "Minta tarikh baharu ↗"
+
+msgid "Appointment chat"
+msgstr "Sembang janji temu"
+
+msgid "Private"
+msgstr "Peribadi"
+
+msgid "Could we arrange a different date?"
+msgstr "Bolehkah kita aturkan tarikh lain?"
+
+msgid "Of course. Please share your availability."
+msgstr "Sudah tentu. Sila nyatakan masa lapang anda."
+
+msgid "Sample conversation · no messages sent"
+msgstr "Contoh perbualan · tiada mesej dihantar"
+
+msgid "Reminder center"
+msgstr "Pusat peringatan"
+
+msgid "Preview"
+msgstr "Pratonton"
+
+msgid "Scheduled time · 1:00 PM"
+msgstr "Masa dijadualkan · 1:00 petang"
+
+msgid "December 8 · 10:00 AM"
+msgstr "8 Disember · 10:00 pagi"
+
+msgid "Background push delivery is still under testing."
+msgstr "Penghantaran notifikasi di latar belakang masih dalam ujian."
+
+msgid "Small steps. Better organization."
+msgstr "Langkah kecil. Pengurusan lebih baik."
+
+msgid "Patient workspace"
+msgstr "Ruang kerja pesakit"
+
+msgid "Your care, at a glance."
+msgstr "Penjagaan anda sepintas lalu."
+
+msgid "Daily overview"
+msgstr "Ringkasan harian"
+
+msgid "Doctor messages"
+msgstr "Mesej doktor"
+
+msgid "Unread"
+msgstr "Belum dibaca"
+
+msgid "8:00 AM"
+msgstr "8:00 pagi"
+
+msgid "1:00 PM"
+msgstr "1:00 petang"
+
+msgid "Quick actions"
+msgstr "Tindakan pantas"
+
+msgid ""
+"MediCare+ is a record-keeping aid. Always follow your doctor's instructions."
+msgstr ""
+"MediCare+ ialah alat bantuan penyimpanan rekod. Sentiasa ikut arahan doktor "
+"anda."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "How it works"
+msgstr "Cara penggunaan"
+
+msgid "About"
+msgstr "Tentang kami"
+
+msgid "Log in"
+msgstr "Log masuk"
+
+msgid "Everyday medication care"
+msgstr "Pengurusan ubat harian"
+
+msgid "More time for"
+msgstr "Lebih masa untuk"
+
+msgid "living."
+msgstr "menikmati hidup."
+
+msgid ""
+"Keep track of your medicines and refills, so you can focus on the things "
+"that make your day yours."
+msgstr ""
+"Jejaki ubat dan bekalan semula supaya anda boleh menumpukan perhatian pada "
+"perkara yang bermakna dalam hidup anda."
+
+msgid "Get started"
+msgstr "Mula sekarang"
+
+msgid "See how it works ↓"
+msgstr "Lihat cara ia berfungsi ↓"
+
+msgid "Interactive demonstration"
+msgstr "Demonstrasi interaktif"
+
+msgid "Your daily companion"
+msgstr "Teman harian anda"
+
+msgid "See your schedule and estimated supply in one easy-to-read place."
+msgstr ""
+"Lihat jadual ubat dan anggaran baki bekalan pada satu skrin yang mudah "
+"dibaca."
+
+msgid "Try changing the dose status in the example."
+msgstr "Cuba tukar status dos dalam contoh ini."
+
+msgid "Fictional example"
+msgstr "Contoh rekaan"
+
+msgid "Sample medicine"
+msgstr "Ubat contoh"
+
+msgid "8:00 AM · 1 tablet"
+msgstr "8:00 pagi · 1 tablet"
+
+msgid "The essentials"
+msgstr "Perkara penting"
+
+msgid "A clearer medication schedule"
+msgstr "Jadual ubat yang jelas"
+
+msgid ""
+"Keep instructions from your doctor or pharmacist alongside your schedule. "
+"Record whether each dose was taken, skipped or unconfirmed."
+msgstr ""
+"Simpan arahan yang diberikan oleh doktor atau ahli farmasi anda bersama "
+"jadual ubat. Catat sama ada dos telah diambil, dilangkau atau belum "
+"disahkan."
+
+msgid "Plan for refills"
+msgstr "Rancang bekalan semula"
+
+msgid ""
+"Review your estimated supply based on your records and see when it reaches "
+"the threshold you set."
+msgstr ""
+"Semak anggaran baki bekalan berdasarkan rekod anda dan lihat apabila ia "
+"mencapai paras yang anda tetapkan."
+
+msgid "Support from someone you trust"
+msgstr "Sokongan daripada orang yang dipercayai"
+
+msgid ""
+"Give a caregiver you choose permission to see the information you share."
+msgstr ""
+"Beri kebenaran kepada penjaga pilihan anda untuk melihat maklumat yang anda "
+"kongsi."
+
+msgid "Add your medicines"
+msgstr "Tambah maklumat ubat"
+
+msgid "Copy the instructions from your doctor or pharmacist."
+msgstr "Salin arahan ubat daripada doktor atau ahli farmasi anda."
+
+msgid "Set your schedule"
+msgstr "Tetapkan jadual anda"
+
+msgid "Choose reminder times and a refill threshold."
+msgstr "Pilih masa peringatan dan paras amaran bekalan semula."
+
+msgid "Record your dose status"
+msgstr "Catat status dos"
+
+msgid "Update your daily record when you know what happened."
+msgstr "Kemas kini rekod harian anda apabila anda mengetahui status dos."
+
+msgid "About MediCare+"
+msgstr "Tentang MediCare+"
+
+msgid ""
+"MediCare+ is a student project for organising medication schedules and "
+"keeping everyday health records."
+msgstr ""
+"MediCare+ ialah projek pelajar yang membantu anda mengurus jadual ubat dan "
+"menyimpan rekod kesihatan harian."
+
+msgid ""
+"It is designed for older adults, people who have difficulty remembering "
+"schedules, and authorised caregivers."
+msgstr ""
+"Ia direka untuk orang dewasa yang lebih berusia, individu yang mengalami "
+"kesukaran mengingati jadual dan penjaga yang diberi kebenaran."
+
+msgid "Common questions"
+msgstr "Soalan lazim"
+
+msgid "Does MediCare+ give medical advice?"
+msgstr "Adakah MediCare+ memberikan nasihat perubatan?"
+
+msgid ""
+"MediCare+ is a record-keeping aid. Always follow your doctor's or "
+"pharmacist's instructions."
+msgstr ""
+"MediCare+ membantu anda menyimpan rekod. Sentiasa ikut arahan doktor atau "
+"ahli farmasi anda."
+
+msgid "Can a caregiver help me?"
+msgstr "Bolehkah penjaga membantu saya?"
+
+msgid ""
+"In the MediCare+ application, caregivers need your permission to view "
+"information."
+msgstr ""
+"Dalam aplikasi MediCare+, penjaga hanya boleh melihat maklumat apabila anda "
+"memberi kebenaran."
+
+msgid "Does this demonstration save my information?"
+msgstr "Adakah demonstrasi ini menyimpan maklumat saya?"
+
+msgid ""
+"The demonstration uses fictional data. Dose status choices apply only to the"
+" example."
+msgstr ""
+"Demonstrasi ini menggunakan data rekaan. Pilihan status dos hanya terpakai "
+"pada contoh ini."
+
+msgid "Make room for living."
+msgstr "Luangkan masa untuk hidup."
+
+msgid "Student project · SDG 3: Good Health and Well-Being"
+msgstr "Projek pelajar · SDG 3: Kesihatan dan kesejahteraan"
+
+msgid ""
+"This is a design preview. Registration and sign-in are available in the "
+"MediCare+ application."
+msgstr ""
+"Ini pratonton reka bentuk. Pendaftaran dan log masuk tersedia dalam aplikasi"
+" MediCare+."
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+msgid "Dark mode"
+msgstr "Mod gelap"
+
+msgid "Sample dose status"
+msgstr "Status dos contoh"
+
+msgid "A smiling woman outdoors"
+msgstr "Seorang wanita tersenyum di luar rumah"
+
+msgid "More time for living"
+msgstr "Lebih masa untuk menikmati hidup"
+
+msgid "5 tablets remaining"
+msgstr "Baki 5 tablet"
+
+msgid "6 tablets remaining"
+msgstr "Baki 6 tablet"
+
+msgid "Sample refill threshold reached."
+msgstr "Paras amaran bekalan semula dicapai dalam contoh ini."

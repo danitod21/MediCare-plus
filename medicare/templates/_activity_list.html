@@ -1,0 +1,1 @@
+{% load i18n mc_i18n %}{% for e in events %}<article class="card"><strong>{{ e.action|ui }}</strong><p class="muted">{{ e.created_at|date:'j M Y · g:i A' }}{% if e.actor %} · {{ e.actor.display_name }}{% endif %}</p></article>{% empty %}<p>{% translate "No activity recorded yet." %}</p>{% endfor %}

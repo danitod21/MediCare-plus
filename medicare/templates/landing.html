@@ -1,20 +1,118 @@
-{% extends "base.html" %}
-{% block title %}Sign in · MediCare+{% endblock %}
-{% block content %}
-<div class="welcome-layout">
-<section class="welcome-panel">
-  {% include "_landscape.html" %}
-  <div class="banner-copy"><h1>Your daily<br>medicine routine.</h1>
-  <p>See what’s due, record your doses and keep track of refills in one place.</p></div>
-</section>
-<div class="card sign-in">
-  <h2>Sign in</h2>
-  <form method="post">{% csrf_token %}
-    {% include "_form.html" %}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn btn-p btn-block">Sign in</button>
-  </form>
-  <p class="mt muted">New here?</p>
-  <a class="btn btn-o btn-block" href="{% url 'register' %}">Create an account</a>
-</div></div>
-{% endblock %}
+{% load static i18n %}{% get_current_language as current_lang %}<!doctype html>
+<html lang="{{ current_lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediCare+ | {% translate "More time for living" %}</title>
+{% include "_v3_fonts.html" %}
+<link rel="stylesheet" href="{% static 'css/v3-theme.css' %}">
+<link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+<link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+<link rel="apple-touch-icon" href="{% static 'img/app-icon-192.png' %}">
+<script src="{% static 'js/theme.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/v3-landing.css' %}">
+<script src="{% static 'js/v3-landing.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{% translate "Skip to content" %}</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{% url 'landing' %}">MediCare<span>+</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">{% translate "Menu" %}</button>
+    <nav id="nav" aria-label='{% translate "Main navigation" %}'>
+      <a href="#features">{% translate "Features" %}</a>
+      <a href="#how">{% translate "How it works" %}</a>
+      <a href="#about">{% translate "About" %}</a>
+    </nav>
+    <div class="utilities">
+      <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if current_lang == 'ms' %}
+        <button type="submit" name="language" value="en" lang="en" aria-label="Switch to English">EN</button>
+        {% else %}
+        <button type="submit" name="language" value="ms" lang="ms" aria-label="Tukar kepada Bahasa Melayu">BM</button>
+        {% endif %}
+      </form>
+      <button type="button" id="theme" aria-label='{% translate "Dark mode" %}' aria-pressed="false"><span aria-hidden="true">◐</span></button>
+      <a class="login" href="#sign-in">{% translate "Log in" %}</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  {% if messages %}
+  <div class="wrap messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>
+  {% endif %}
+  {% if form.errors %}{% include "_v3_sign_in.html" %}{% endif %}
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">{% translate "Everyday medication care" %}</p>
+      <h1 id="hero-title"><span>{% translate "More time for" %}</span><br><em>{% translate "living." %}</em></h1>
+      <p class="lead">{% translate "Keep track of your medicines and refills, so you can focus on the things that make your day yours." %}</p>
+      <div class="actions"><a class="button" href="{% url 'register' %}">{% translate "Get started" %}</a><a href="#product">{% translate "See how it works ↓" %}</a></div>
+    </div>
+    <figure class="hero-image"><img src="{% static 'img/v3/portrait.jpg' %}" alt='{% translate "A smiling woman outdoors" %}' fetchpriority="high"></figure>
+  </section>
+
+  <section id="product" class="product section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{% translate "Interactive demonstration" %}</p>
+        <h2>{% translate "Your daily companion" %}</h2>
+        <p class="lead">{% translate "See your schedule and estimated supply in one easy-to-read place." %}</p>
+        <p>{% translate "Try changing the dose status in the example." %}</p>
+      </div>
+      <article class="sample" aria-labelledby="sample-title">
+        <div class="sample-head"><h3 id="sample-title">{% translate "Today’s schedule" %}</h3><span class="tag">{% translate "Fictional example" %}</span></div>
+        <div class="sample-med"><div><strong>{% translate "Sample medicine" %}</strong><p>{% translate "8:00 AM · 1 tablet" %}</p></div><span id="status" class="tag" data-status="unconfirmed">{% translate "Unconfirmed" %}</span></div>
+        <div class="status-buttons" role="group" aria-label='{% translate "Sample dose status" %}'>
+          <button type="button" data-dose="taken" aria-pressed="false">{% translate "Taken" %}</button>
+          <button type="button" data-dose="skipped" aria-pressed="false">{% translate "Skipped" %}</button>
+          <button type="button" data-dose="unconfirmed" aria-pressed="true">{% translate "Unconfirmed" %}</button>
+        </div>
+        <div class="supply" aria-live="polite"><strong id="quantity" data-taken='{% translate "5 tablets remaining" %}'>{% translate "6 tablets remaining" %}</strong><p id="refill" hidden>{% translate "Sample refill threshold reached." %}</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="section wrap">
+    <h2>{% translate "The essentials" %}</h2>
+    <div class="feature split">
+      <img src="{% static 'img/v3/medicine.jpg' %}" alt="" loading="lazy" width="700" height="430">
+      <div><h3>{% translate "A clearer medication schedule" %}</h3><p>{% translate "Keep instructions from your doctor or pharmacist alongside your schedule. Record whether each dose was taken, skipped or unconfirmed." %}</p><h3>{% translate "Plan for refills" %}</h3><p>{% translate "Review your estimated supply based on your records and see when it reaches the threshold you set." %}</p></div>
+    </div>
+    <div class="feature split feature-reverse">
+      <img src="{% static 'img/v3/family.jpg' %}" alt="" loading="lazy" width="700" height="430">
+      <div><h3>{% translate "Support from someone you trust" %}</h3><p>{% translate "Give a caregiver you choose permission to see the information you share." %}</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="section linen">
+    <div class="wrap"><h2>{% translate "How it works" %}</h2>
+      <ol class="steps">
+        <li><h3>{% translate "Add your medicines" %}</h3><p>{% translate "Copy the instructions from your doctor or pharmacist." %}</p></li>
+        <li><h3>{% translate "Set your schedule" %}</h3><p>{% translate "Choose reminder times and a refill threshold." %}</p></li>
+        <li><h3>{% translate "Record your dose status" %}</h3><p>{% translate "Update your daily record when you know what happened." %}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" class="section wrap split">
+    <div><h2>{% translate "About MediCare+" %}</h2><p class="lead">{% translate "MediCare+ is a student project for organising medication schedules and keeping everyday health records." %}</p><p>{% translate "It is designed for older adults, people who have difficulty remembering schedules, and authorised caregivers." %}</p></div>
+    <img class="about-photo" src="{% static 'img/v3/hero.jpg' %}" alt="" loading="lazy" width="700" height="430">
+  </section>
+
+  <section id="faq" class="section linen">
+    <div class="wrap faq"><h2>{% translate "Common questions" %}</h2>
+      <details><summary>{% translate "Does MediCare+ give medical advice?" %}</summary><p>{% translate "MediCare+ is a record-keeping aid. Always follow your doctor's or pharmacist's instructions." %}</p></details>
+      <details><summary>{% translate "Can a caregiver help me?" %}</summary><p>{% translate "In the MediCare+ application, caregivers need your permission to view information." %}</p></details>
+      <details><summary>{% translate "Does this demonstration save my information?" %}</summary><p>{% translate "The demonstration uses fictional data. Dose status choices apply only to the example." %}</p></details>
+    </div>
+  </section>
+
+  <section class="closing section"><div class="wrap"><h2>{% translate "Make room for living." %}</h2><a class="button" href="{% url 'register' %}">{% translate "Get started" %}</a></div></section>
+  {% if not form.errors %}{% include "_v3_sign_in.html" %}{% endif %}
+</main>
+<footer><div class="wrap footer"><div><a class="brand" href="{% url 'landing' %}">MediCare<span>+</span></a><p>{% translate "Student project · SDG 3: Good Health and Well-Being" %}</p></div><p>{% translate "MediCare+ is a record-keeping aid. Always follow your doctor's or pharmacist's instructions." %}</p></div></footer>
+</body>
+</html>

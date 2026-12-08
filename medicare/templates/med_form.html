@@ -1,16 +1,16 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load i18n mc_i18n %}
 {% block title %}{{ title }} · MediCare+{% endblock %}
 {% block content %}
 <div class="card">
   <h1>{{ title }}</h1>
   <form method="post">{% csrf_token %}
     {% include "_form.html" %}
-    <div class="actions"><button class="btn btn-p">Save</button><a class="btn btn-o" href="{% url 'med_list' %}">Cancel</a></div>
+    <div class="actions"><button class="btn btn-p">{% translate "Save" %}</button><a class="btn btn-o" href="{% url 'med_list' %}">{% translate "Cancel" %}</a></div>
   </form>
 </div>
 {% if med %}
 <form method="post" action="{% url 'med_delete' med.pk %}" data-confirm="Delete {{ med.name }} and all its history? This cannot be undone." class="mt">{% csrf_token %}
-  <button class="btn btn-d">Delete this medicine</button>
+  <button class="btn btn-d">{% translate "Delete this medicine" %}</button>
 </form>
 {% endif %}
 {% endblock %}
