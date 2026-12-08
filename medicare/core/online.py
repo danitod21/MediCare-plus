@@ -28,7 +28,7 @@ def audit(actor, subject, action, object_id=None):
 
 @csrf_exempt  # machine-to-machine, never cookie-authorized
 @never_cache
-@require_POST
+@require_http_methods(["GET", "POST"])
 def cron_tick(request):
     token = settings.CRON_SECRET
     if not token or not secrets.compare_digest(request.headers.get('Authorization', ''), 'Bearer '+token):

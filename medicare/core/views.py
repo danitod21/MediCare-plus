@@ -351,9 +351,22 @@ def push_subscribe(request):
 @login_required
 @require_POST
 def push_test(request):
-    n = services.send_push(request.user, "MediCare+ test", "Notifications are working on this device.")
-    messages.success(request, f"Test sent to {n} device(s).") if n else messages.error(
-        request, "No notification sent. Turn on notifications on this device first.")
+    from .notifications import deliver
+
+    subscriptions = list(request.user.push_subs.all())
+    if not services.push_ready():
+        messages.error(request, "Web Push is not configured on the server.")
+    elif not subscriptions:
+        messages.error(request, "No devices are registered. Turn on notifications on this device first.")
+    else:
+        accepted = sum(deliver(sub, "MediCare+ test", "This is a test notification.", "/notifications/")
+                       for sub in subscriptions)
+        if accepted:
+            messages.success(request, f"The push service accepted the test for {accepted} of {len(subscriptions)} registered device(s).")
+        elif not request.user.push_subs.exists():
+            messages.error(request, "The device subscription expired. Turn on notifications again and retry the test.")
+        else:
+            messages.error(request, "The push service did not accept the test. Check the server's VAPID configuration and try again.")
     return redirect("notifications" if request.POST.get("inbox") else "reminders" if request.user.is_patient else "notifications")
 
 

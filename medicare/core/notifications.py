@@ -89,7 +89,8 @@ def deliver(sub, title='MediCare+', body='You have a new reminder. Open MediCare
         if response is not None and response.status_code in (404,410):
             sub.delete()
         # Do not log endpoint, credentials, or payload.
-        logger.warning('Push failed (%s)', type(exc).__name__)
+        logger.warning('Push failed (%s, HTTP status: %s)', type(exc).__name__,
+                       response.status_code if response is not None else 'unavailable')
         return False
 
 

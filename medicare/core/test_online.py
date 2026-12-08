@@ -20,10 +20,30 @@ class OnlineTests(TestCase):
 
     def test_cron_auth_and_method(self):
         url = reverse('cron_tick')
-        self.assertEqual(self.client.get(url).status_code,405)
+        self.assertEqual(self.client.get(url).status_code,403)
+        self.assertEqual(self.client.head(url).status_code,405)
         self.assertEqual(self.client.post(url).status_code,403)
-        with patch('core.online.run_tick', return_value=0):
-            self.assertEqual(self.client.post(url,HTTP_AUTHORIZATION='Bearer test-secret').status_code,200)
+        with patch('core.online.run_tick', return_value=1) as tick:
+            for request in (self.client.get, self.client.post):
+                response = request(url, HTTP_AUTHORIZATION='Bearer test-secret')
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {'ok': True, 'accepted_pushes': 1})
+            self.assertEqual(tick.call_count, 2)
+
+    def test_push_test_reports_provider_acceptance(self):
+        self.client.force_login(self.patient)
+        url = reverse('push_test')
+        with patch('core.notifications.deliver', return_value=True) as deliver:
+            response = self.client.post(url, {'inbox': '1'}, follow=True)
+            self.assertContains(response, 'No devices are registered')
+            deliver.assert_not_called()
+            sub = PushSubscription.objects.create(user=self.patient,
+                endpoint='https://fcm.googleapis.com/fcm/send/test', p256dh='a', auth='b')
+            PushSubscription.objects.create(user=self.other,
+                endpoint='https://fcm.googleapis.com/fcm/send/other', p256dh='a', auth='b')
+            response = self.client.post(url, {'inbox': '1'}, follow=True)
+            self.assertContains(response, 'accepted the test for 1 of 1 registered device')
+            deliver.assert_called_once_with(sub, 'MediCare+ test', 'This is a test notification.', '/notifications/')
 
     def test_chat_is_private(self):
         url=reverse('visit_chat',args=[self.visit.pk])
