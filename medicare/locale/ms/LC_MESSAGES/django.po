@@ -1108,3 +1108,201 @@ msgid ""
 msgstr ""
 "MediCare+ ialah alat bantuan penyimpanan rekod. Sentiasa ikut arahan doktor "
 "anda."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "How it works"
+msgstr "Cara penggunaan"
+
+msgid "About"
+msgstr "Tentang kami"
+
+msgid "Log in"
+msgstr "Log masuk"
+
+msgid "Everyday medication care"
+msgstr "Pengurusan ubat harian"
+
+msgid "More time for"
+msgstr "Lebih masa untuk"
+
+msgid "living."
+msgstr "menikmati hidup."
+
+msgid ""
+"Keep track of your medicines and refills, so you can focus on the things "
+"that make your day yours."
+msgstr ""
+"Jejaki ubat dan bekalan semula supaya anda boleh menumpukan perhatian pada "
+"perkara yang bermakna dalam hidup anda."
+
+msgid "Get started"
+msgstr "Mula sekarang"
+
+msgid "See how it works ↓"
+msgstr "Lihat cara ia berfungsi ↓"
+
+msgid "Interactive demonstration"
+msgstr "Demonstrasi interaktif"
+
+msgid "Your daily companion"
+msgstr "Teman harian anda"
+
+msgid "See your schedule and estimated supply in one easy-to-read place."
+msgstr ""
+"Lihat jadual ubat dan anggaran baki bekalan pada satu skrin yang mudah "
+"dibaca."
+
+msgid "Try changing the dose status in the example."
+msgstr "Cuba tukar status dos dalam contoh ini."
+
+msgid "Fictional example"
+msgstr "Contoh rekaan"
+
+msgid "Sample medicine"
+msgstr "Ubat contoh"
+
+msgid "8:00 AM · 1 tablet"
+msgstr "8:00 pagi · 1 tablet"
+
+msgid "The essentials"
+msgstr "Perkara penting"
+
+msgid "A clearer medication schedule"
+msgstr "Jadual ubat yang jelas"
+
+msgid ""
+"Keep instructions from your doctor or pharmacist alongside your schedule. "
+"Record whether each dose was taken, skipped or unconfirmed."
+msgstr ""
+"Simpan arahan yang diberikan oleh doktor atau ahli farmasi anda bersama "
+"jadual ubat. Catat sama ada dos telah diambil, dilangkau atau belum "
+"disahkan."
+
+msgid "Plan for refills"
+msgstr "Rancang bekalan semula"
+
+msgid ""
+"Review your estimated supply based on your records and see when it reaches "
+"the threshold you set."
+msgstr ""
+"Semak anggaran baki bekalan berdasarkan rekod anda dan lihat apabila ia "
+"mencapai paras yang anda tetapkan."
+
+msgid "Support from someone you trust"
+msgstr "Sokongan daripada orang yang dipercayai"
+
+msgid ""
+"Give a caregiver you choose permission to see the information you share."
+msgstr ""
+"Beri kebenaran kepada penjaga pilihan anda untuk melihat maklumat yang anda "
+"kongsi."
+
+msgid "Add your medicines"
+msgstr "Tambah maklumat ubat"
+
+msgid "Copy the instructions from your doctor or pharmacist."
+msgstr "Salin arahan ubat daripada doktor atau ahli farmasi anda."
+
+msgid "Set your schedule"
+msgstr "Tetapkan jadual anda"
+
+msgid "Choose reminder times and a refill threshold."
+msgstr "Pilih masa peringatan dan paras amaran bekalan semula."
+
+msgid "Record your dose status"
+msgstr "Catat status dos"
+
+msgid "Update your daily record when you know what happened."
+msgstr "Kemas kini rekod harian anda apabila anda mengetahui status dos."
+
+msgid "About MediCare+"
+msgstr "Tentang MediCare+"
+
+msgid ""
+"MediCare+ is a student project for organising medication schedules and "
+"keeping everyday health records."
+msgstr ""
+"MediCare+ ialah projek pelajar yang membantu anda mengurus jadual ubat dan "
+"menyimpan rekod kesihatan harian."
+
+msgid ""
+"It is designed for older adults, people who have difficulty remembering "
+"schedules, and authorised caregivers."
+msgstr ""
+"Ia direka untuk orang dewasa yang lebih berusia, individu yang mengalami "
+"kesukaran mengingati jadual dan penjaga yang diberi kebenaran."
+
+msgid "Common questions"
+msgstr "Soalan lazim"
+
+msgid "Does MediCare+ give medical advice?"
+msgstr "Adakah MediCare+ memberikan nasihat perubatan?"
+
+msgid ""
+"MediCare+ is a record-keeping aid. Always follow your doctor's or "
+"pharmacist's instructions."
+msgstr ""
+"MediCare+ membantu anda menyimpan rekod. Sentiasa ikut arahan doktor atau "
+"ahli farmasi anda."
+
+msgid "Can a caregiver help me?"
+msgstr "Bolehkah penjaga membantu saya?"
+
+msgid ""
+"In the MediCare+ application, caregivers need your permission to view "
+"information."
+msgstr ""
+"Dalam aplikasi MediCare+, penjaga hanya boleh melihat maklumat apabila anda "
+"memberi kebenaran."
+
+msgid "Does this demonstration save my information?"
+msgstr "Adakah demonstrasi ini menyimpan maklumat saya?"
+
+msgid ""
+"The demonstration uses fictional data. Dose status choices apply only to the"
+" example."
+msgstr ""
+"Demonstrasi ini menggunakan data rekaan. Pilihan status dos hanya terpakai "
+"pada contoh ini."
+
+msgid "Make room for living."
+msgstr "Luangkan masa untuk hidup."
+
+msgid "Student project · SDG 3: Good Health and Well-Being"
+msgstr "Projek pelajar · SDG 3: Kesihatan dan kesejahteraan"
+
+msgid ""
+"This is a design preview. Registration and sign-in are available in the "
+"MediCare+ application."
+msgstr ""
+"Ini pratonton reka bentuk. Pendaftaran dan log masuk tersedia dalam aplikasi"
+" MediCare+."
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Main navigation"
+msgstr "Navigasi utama"
+
+msgid "Dark mode"
+msgstr "Mod gelap"
+
+msgid "Sample dose status"
+msgstr "Status dos contoh"
+
+msgid "A smiling woman outdoors"
+msgstr "Seorang wanita tersenyum di luar rumah"
+
+msgid "More time for living"
+msgstr "Lebih masa untuk menikmati hidup"
+
+msgid "5 tablets remaining"
+msgstr "Baki 5 tablet"
+
+msgid "6 tablets remaining"
+msgstr "Baki 6 tablet"
+
+msgid "Sample refill threshold reached."
+msgstr "Paras amaran bekalan semula dicapai dalam contoh ini."

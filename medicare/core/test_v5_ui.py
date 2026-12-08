@@ -7,7 +7,7 @@ from .models import User
 class V5PresentationTests(TestCase):
     def test_public_landing_retains_real_login_and_registration(self):
         response = self.client.get(reverse("landing"))
-        self.assertContains(response, 'id="heroScroll"')
+        self.assertContains(response, 'id="hero-title"')
         self.assertContains(response, 'name="username"')
         self.assertContains(response, 'name="password"')
         self.assertContains(response, reverse("register"))
