@@ -1,0 +1,44 @@
+/* Preserve Django admin layouts and theme controls. */
+html[data-theme] {
+  --font-family-primary: var(--font-body);
+  --primary: #505e3e;
+  --secondary: #30392c;
+  --accent: #f6f2e9;
+  --header-color: #f6f2e9;
+  --header-branding-color: #f6f2e9;
+  --header-bg: #222b21;
+  --breadcrumbs-bg: #30392c;
+  --breadcrumbs-fg: #e8e8da;
+  --button-fg: #f6f2e9;
+  --button-bg: #505e3e;
+  --button-hover-bg: #30392c;
+  --default-button-bg: #30392c;
+  --default-button-hover-bg: #505e3e;
+  --body-bg: var(--ivory);
+  --body-fg: var(--olive);
+  --darkened-bg: var(--paper);
+  --selected-bg: var(--linen);
+  --hairline-color: var(--line);
+  --border-color: var(--line);
+  --link-fg: var(--sage);
+  --link-hover-color: var(--olive);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --ivory: #222b21;
+    --olive: #f6f2e9;
+    --sage: #d9e3c5;
+    --linen: #30392c;
+    --paper: #2a3528;
+    --line: #879479;
+    --focus: #d9e3c5;
+  }
+}
+#branding a, #content h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#header :focus-visible, .breadcrumbs :focus-visible {
+  outline-color: #d9e3c5;
+}

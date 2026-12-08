@@ -1,15 +1,13 @@
-:root{color-scheme:light;--ivory:#f6f2e9;--olive:#30392c;--sage:#505e3e;--linen:#e8e8da;--forest:#222b21;--light:#d9e3c5;--paper:#fffdf6;--line:#a8b19a;--focus:#356830}
-:root[data-theme=dark]{color-scheme:dark;--ivory:#222b21;--olive:#f6f2e9;--sage:#d9e3c5;--linen:#30392c;--paper:#2a3528;--line:#879479;--focus:#d9e3c5}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--ivory);color:var(--olive);font:1.125rem/1.62 "DM Sans",system-ui,sans-serif}
+body{margin:0;background:var(--ivory);color:var(--olive);font:1.125rem/1.62 var(--font-body)}
 .wrap{width:min(1200px,calc(100% - 72px));margin-inline:auto}
 a{color:inherit;text-underline-offset:.25em}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .skip{position:absolute;inset:12px auto auto 12px;transform:translateY(-160%);padding:8px;background:var(--paper);z-index:5}.skip:focus{transform:none}
 h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(3.5rem,7.8vw,7.5rem);letter-spacing:-.065em}
 h1 em{color:var(--sage);font-weight:500}
 h2{font-size:clamp(2.55rem,5.3vw,4.7rem);letter-spacing:-.045em}
@@ -19,7 +17,7 @@ p+p{margin-top:12px}
 .header{border-bottom:1px solid var(--line)}
 .header-inner,nav,.utilities,.actions{display:flex;align-items:center;gap:clamp(12px,2.2vw,28px)}
 .header-inner{min-height:80px;justify-content:space-between}
-.brand{font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--font-display);font-size:1.65rem;font-weight:600;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--sage);margin-left:3px}
 nav a,.utilities button,.menu{min-height:44px;display:inline-flex;align-items:center;font-size:1rem}
 nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
